@@ -150,6 +150,22 @@
 </head>
 <body>
 
+<!-- ======= ЗАВАНТАЖЕННЯ ======= -->
+<section class="auth" id="viewLoad">
+  <p class="muted" role="status">Відкриваємо кабінет…</p>
+</section>
+
+<!-- ======= БАЗА НЕ ВІДПОВІДАЄ ======= -->
+<section class="auth" id="viewDown" role="alert" hidden>
+  <div class="auth-box">
+    <span class="label">Bali Atelier</span>
+    <h1 class="serif">База не відповідає</h1>
+    <p class="muted">Кабінет не може отримати позиції та статистику. Спершу перевірте інтернет і спробуйте ще раз.</p>
+    <p class="muted">Якщо інтернет є, базу, найімовірніше, призупинив Supabase. Дані при цьому зберігаються. Увійдіть у <a href="https://supabase.com/dashboard/project/djxiniuxqnhmldcrviab" target="_blank" rel="noopener">Supabase</a>, натисніть «Resume project» і поверніться сюди за 5–10 хвилин.</p>
+    <button type="button" class="btn btn-fill" id="downRetry">Спробувати ще раз</button>
+  </div>
+</section>
+
 <!-- ======= ВХІД ======= -->
 <section class="auth" id="viewAuth" hidden>
   <div class="auth-box">
@@ -325,7 +341,7 @@
   var SB_URL = "https://djxiniuxqnhmldcrviab.supabase.co";
   var SB_KEY = "sb_publishable_DE-ezavcPV-JGMVDCfxmvQ_94Zwu9YZ"; /* публічний ключ; права дає лише вхід власника */
   var BUCKET = "photos";
-  var PHOTO_MAX_WIDTH = 1400, PHOTO_QUALITY = 0.82, MIN_PASSWORD = 8, MAX_SPECS = 6, TOAST_MS = 3200;
+  var PHOTO_MAX_WIDTH = 1400, PHOTO_QUALITY = 0.82, MIN_PASSWORD = 8, MAX_SPECS = 6, TOAST_MS = 3200, DB_CHECK_MS = 12000;
 
   function $(id){ return document.getElementById(id); }
   function show(node, on){ node.hidden = !on; }
@@ -337,6 +353,7 @@
   }
 
   if(!window.supabase){
+    show($("viewLoad"), false);
     show($("viewAuth"), true);
     showMsg($("authMsg"), "Не вдалося завантажити кабінет. Перевірте інтернет і оновіть сторінку.", true);
     return;
@@ -359,6 +376,9 @@
     node.classList.toggle("err", !!isError);
     show(node, !!text);
   }
+  function isNetworkError(err){ /* Chrome, Firefox і Safari називають це по-різному */
+    return /Failed to fetch|NetworkError|Load failed/i.test((err && err.message) || "");
+  }
   function humanError(err){
     var m = (err && (err.message || err.error_description)) || "";
     if(/Invalid login credentials/i.test(m)) return "Неправильна пошта або пароль.";
@@ -367,7 +387,7 @@
     if(/rate limit|too many/i.test(m)) return "Забагато спроб. Зачекайте кілька хвилин і спробуйте знову.";
     if(/Password should be/i.test(m)) return "Пароль закороткий або надто простий.";
     if(/row-level security|permission denied|forbidden/i.test(m)) return "Немає прав на цю дію.";
-    if(/Failed to fetch|NetworkError/i.test(m)) return "Немає звʼязку з сервером. Перевірте інтернет.";
+    if(isNetworkError(err)) return "Немає звʼязку з сервером. Перевірте інтернет.";
     return m || "Щось пішло не так. Спробуйте ще раз.";
   }
 
@@ -428,9 +448,26 @@
 
   /* ---------- який екран показати ---------- */
   function showView(name){
+    show($("viewLoad"), name === "load");
+    show($("viewDown"), name === "down");
     show($("viewAuth"), name === "auth");
     show($("viewWait"), name === "wait");
     show($("viewApp"), name === "app");
+  }
+  /* Коли база спить, бібліотека входу довго мовчки повторює спроби — тому спершу питаємо базу самі. */
+  function checkDb(){
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, DB_CHECK_MS);
+    return fetch(SB_URL + "/rest/v1/properties?select=id&limit=1", {headers:{apikey:SB_KEY}, signal:ctrl.signal, cache:"no-store"})
+      .then(function(res){ if(res.status >= 500) throw new Error("База відповіла кодом " + res.status); })
+      .finally(function(){ clearTimeout(timer); });
+  }
+  function start(){
+    showView("load");
+    checkDb().then(route, function(err){
+      console.error("Кабінет: база не відповідає", err);
+      showView("down");
+    });
   }
   function route(){
     db.auth.getSession().then(function(res){
@@ -438,6 +475,7 @@
       if(state.recovering){ setMode("new"); return showView("auth"); }
       if(!session){ setMode(state.mode === "new" ? "in" : state.mode); return showView("auth"); }
       db.rpc("is_admin").then(function(r){
+        if(r.error && isNetworkError(r.error)) return showView("down");
         if(r.error){ showView("auth"); return showMsg($("authMsg"), humanError(r.error), true); }
         if(!r.data){ $("waitEmail").textContent = session.user.email; return showView("wait"); }
         showView("app");
@@ -761,7 +799,8 @@
     try{ localStorage.setItem("ba-admin", this.checked ? "1" : "0"); }catch(err){}
   });
 
-  route();
+  $("downRetry").addEventListener("click", start);
+  start();
 })();
 </script>
 </body>
