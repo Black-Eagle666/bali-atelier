@@ -433,6 +433,11 @@
   .pop-form .btn{margin-top:30px;}
   .pop-note{margin-top:18px;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;
     color:rgba(239,231,218,0.38);text-align:center;}
+  .pop-for{color:var(--gold-light);font-size:14px;margin:-12px 0 14px;overflow-wrap:anywhere;}
+  .form-error{margin-top:20px;padding:12px 14px;background:rgba(194,162,107,0.12);border:1px solid var(--gold-line);
+    color:var(--cream);font-size:13.5px;line-height:1.6;}
+  .form-error[hidden],.pop-for[hidden]{display:none;}
+  .final-form .btn[disabled],.pop-form .btn[disabled]{opacity:.6;cursor:default;}
   .pop-done{display:none;text-align:center;padding:16px 0 6px;}
   .pop-done.on{display:block;}
   .pop-done b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:26px;
@@ -1087,12 +1092,19 @@
         <span class="script">добірку колекції</span>
         <p>Надішлю характеристики всіх трьох об'єктів, розрахунок реальної дохідності і доступні дати приватного показу.</p>
       </div>
-      <form class="final-form" onsubmit="return false;">
-        <input type="text" placeholder="Ваше ім'я" required>
-        <input type="text" placeholder="Telegram або WhatsApp" required>
-        <input type="email" placeholder="Email">
-        <button type="submit" class="btn btn-fill">Отримати добірку</button>
-      </form>
+      <div>
+        <form class="final-form" id="finalForm">
+          <input type="text" name="name" placeholder="Ваше ім'я" aria-label="Ваше ім'я" autocomplete="name" maxlength="80" required>
+          <input type="text" name="contact" placeholder="Telegram або WhatsApp" aria-label="Telegram або WhatsApp" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" required>
+          <input type="email" name="email" placeholder="Email" aria-label="Email, необов'язково" autocomplete="email" maxlength="120">
+          <div class="form-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-fill">Отримати добірку</button>
+        </form>
+        <div class="pop-done" id="finalDone" role="status">
+          <b>Дякую</b>
+          <span>Добірка вже готується — надішлю її вам найближчим часом.</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1141,14 +1153,16 @@
     <h2 class="display" id="popTitle">Отримайте приватну</h2>
     <span class="script">добірку колекції</span>
     <p>Надішлю характеристики всіх трьох об'єктів, розрахунок реальної дохідності і доступні дати приватного показу.</p>
+    <div class="pop-for" id="popFor" hidden></div>
     <form class="pop-form" id="popForm">
-      <input type="text" placeholder="Ваше ім'я" required>
-      <input type="text" placeholder="Telegram або WhatsApp" required>
-      <input type="email" placeholder="Email">
+      <input type="text" name="name" placeholder="Ваше ім'я" aria-label="Ваше ім'я" autocomplete="name" maxlength="80" required>
+      <input type="text" name="contact" placeholder="Telegram або WhatsApp" aria-label="Telegram або WhatsApp" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" required>
+      <input type="email" name="email" placeholder="Email" aria-label="Email, необов'язково" autocomplete="email" maxlength="120">
+      <div class="form-error" role="alert" hidden></div>
       <button type="submit" class="btn btn-fill">Отримати добірку</button>
       <div class="pop-note">Відповідаю особисто протягом дня</div>
     </form>
-    <div class="pop-done" id="popDone">
+    <div class="pop-done" id="popDone" role="status">
       <b>Дякую</b>
       <span>Добірка вже готується — надішлю її вам найближчим часом.</span>
     </div>
@@ -1561,7 +1575,7 @@
      тому перемотка не впирається в мережу; кадр чекаємо через
      requestVideoFrameCallback, поріг 0.04 с, страховка 250 мс.
   ============================================================ */
-  var track = document.getElementById("heroTrack"),
+  var heroTrack = document.getElementById("heroTrack"),
       vid   = document.getElementById("heroVideo"),
       copy  = document.querySelector(".hero-inner"),
       foot  = document.querySelector(".hero-foot"),
@@ -1615,7 +1629,7 @@
     };
   }
 
-  if(SCRUB && track && vid){
+  if(SCRUB && heroTrack && vid){
     function setVh(){
       var hgt = window.visualViewport ? visualViewport.height : innerHeight;
       document.documentElement.style.setProperty("--vh", hgt + "px");
@@ -1633,7 +1647,7 @@
     scrubber.load();
 
     heroScrub = function(){
-      var trackH = track.offsetHeight - innerHeight;
+      var trackH = heroTrack.offsetHeight - innerHeight;
       if(trackH <= 0) return;
       var p = clamp01(scrollY / trackH);
       if(Math.abs(p - last) < 0.0001) return;
@@ -1679,7 +1693,7 @@
         if(!e.isIntersecting) vid.pause();
         else if(startedPlay) vid.play().catch(function(){});
       });
-    }, {threshold:.05}).observe(track);
+    }, {threshold:.05}).observe(heroTrack);
   }
   /* «менше руху» або економія трафіку — лишається статичний перший кадр (hero-poster) */
 
@@ -1741,6 +1755,67 @@
   })();
 
   /* ============================================================
+     НАДСИЛАННЯ ЗАЯВОК
+     Обидві форми пишуть у базу, заявки видно в кабінеті.
+     «Дякую» показуємо лише тоді, коли база підтвердила запис.
+  ============================================================ */
+  var REQUEST_WAIT_MS = 15000, MIN_CONTACT = 3;
+  var REQUEST_ERRORS = {
+    invalid:"Перевірте, будь ласка, ім'я, контакт і пошту: щось вписано не до кінця.",
+    limit:"Забагато заявок поспіль. Спробуйте, будь ласка, за годину.",
+    fail:"Не вдалося надіслати. Перевірте інтернет і натисніть ще раз: усе написане лишилося на місці."
+  };
+  function sendRequest(data){
+    var ctrl = new AbortController(),
+        timer = setTimeout(function(){ ctrl.abort(); }, REQUEST_WAIT_MS);
+    return fetch(SB_URL + "/rest/v1/rpc/submit_request", {
+      method:"POST", signal:ctrl.signal,
+      headers:{"apikey":SB_KEY, "Content-Type":"application/json"},
+      body:JSON.stringify(data)
+    }).then(function(res){
+      if(!res.ok) throw new Error("База відповіла кодом " + res.status);
+      return res.json();
+    }).finally(function(){ clearTimeout(timer); });
+  }
+  function wireRequestForm(form, getProperty, onDone){
+    var button = form.querySelector("button[type=submit]"), label = button.textContent,
+        error = form.querySelector(".form-error"), busy = false;
+    function field(name){ return form.querySelector('[name="' + name + '"]'); }
+    function showError(text){ error.textContent = text; error.hidden = !text; }
+    function setBusy(on){ busy = on; button.disabled = on; button.textContent = on ? "Надсилаю…" : label; }
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if(busy) return;
+      var name = field("name").value.trim(), contact = field("contact").value.trim();
+      showError("");
+      if(!name || contact.length < MIN_CONTACT){
+        showError(REQUEST_ERRORS.invalid);
+        field(name ? "contact" : "name").focus();
+        return;
+      }
+      setBusy(true);
+      sendRequest({p_name:name, p_contact:contact, p_email:field("email").value.trim(), p_property:getProperty()}).then(function(answer){
+        setBusy(false);
+        if(answer !== "ok") return showError(REQUEST_ERRORS[answer] || REQUEST_ERRORS.fail);
+        onDone();
+        track("form_submit", "", true);
+      }).catch(function(err){
+        console.error("Заявка не надіслалась:", err);
+        setBusy(false);
+        showError(REQUEST_ERRORS.fail);
+      });
+    });
+  }
+  (function(){
+    var form = document.getElementById("finalForm");
+    wireRequestForm(form, function(){ return ""; }, function(){
+      form.reset();
+      form.style.display = "none";
+      document.getElementById("finalDone").classList.add("on");
+    });
+  })();
+
+  /* ============================================================
      ПОПАП ЗАЯВКИ
      Відкривається: кнопками заклику, стрілками на картках об'єктів
      і автоматично один раз — коли прочитано 65% сторінки.
@@ -1752,10 +1827,18 @@
     var box = pop.querySelector(".pop-box"),
         form = document.getElementById("popForm"),
         done = document.getElementById("popDone"),
-        opener = null, shown = false;
+        forLine = document.getElementById("popFor"),
+        opener = null, shown = false, propertyId = "", sentProperty = "", closeTimer = null;
 
-    function openPop(from){
+    /* property — {id, title} картки, зі стрілки якої відкрили вікно */
+    function openPop(from, property){
+      clearTimeout(closeTimer);
       opener = from || null;
+      propertyId = property ? property.id : "";
+      forLine.textContent = property ? "Вас цікавить: " + property.title : "";
+      forLine.hidden = !property;
+      form.style.display = "";
+      done.classList.remove("on");
       pop.classList.add("open");
       document.body.classList.add("pop-open");
       shown = true;
@@ -1767,6 +1850,8 @@
       }, 400);
     }
     function closePop(){
+      clearTimeout(closeTimer);
+      if(!pop.classList.contains("open")) return;
       pop.classList.remove("open");
       document.body.classList.remove("pop-open");
       if(opener && opener.focus) opener.focus();
@@ -1792,8 +1877,9 @@
       if(!arrow) return;
       e.preventDefault();
       var card = arrow.closest(".prop");
-      if(card && card.getAttribute("data-id")) track("property_click", card.getAttribute("data-id"), true);
-      openPop(arrow);
+      var id = card ? card.getAttribute("data-id") : "", title = card ? card.querySelector("h3") : null;
+      if(id) track("property_click", id, true);
+      openPop(arrow, id && title ? {id:id, title:title.textContent} : null);
     });
 
     pop.querySelectorAll("[data-pop-close]").forEach(function(el){
@@ -1812,12 +1898,14 @@
       }
     });
 
-    if(form) form.addEventListener("submit", function(e){
-      e.preventDefault();
-      track("form_submit", "", true);
+    wireRequestForm(form, function(){ sentProperty = propertyId; return propertyId; }, function(){
+      /* поки надсилалось, відкрили іншу віллу: її заявку ще не надіслано, тож «Дякую» зарано */
+      if(sentProperty !== propertyId) return;
+      form.reset();
       form.style.display = "none";
+      forLine.hidden = true;
       done.classList.add("on");
-      setTimeout(closePop, 2600);
+      closeTimer = setTimeout(closePop, 2600);
     });
 
     /* --- AUTO: один показ після 65% сторінки --- */
