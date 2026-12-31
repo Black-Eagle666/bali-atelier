@@ -2,6 +2,8 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
+<!-- Дозволяє скрипти лише з цієї сторінки. Після будь-якої правки скриптів запустити csp.py (коміт про це нагадає). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-SoQjWj1/EvrvAS4vbswJXXnNKyC4slOd3nLoBASyFRU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src blob: https://res.cloudinary.com; connect-src https://djxiniuxqnhmldcrviab.supabase.co https://res.cloudinary.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BALI ATELIER — приватна колекція нерухомості</title>
 <meta name="description" content="Bali Atelier — приватна колекція нерухомості на Балі. Три особисто перевірені обʼєкти з дохідністю 10–12% річних, перевірка документів PBG, супровід угоди.">
@@ -29,13 +31,34 @@
 <meta name="theme-color" content="#0B1210">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://djxiniuxqnhmldcrviab.supabase.co" crossorigin>
 <link rel="preload" as="image" fetchpriority="high" imagesrcset="https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_640,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 640w, https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_960,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 960w, https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_1440,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 1440w, https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_1920,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 1920w" imagesizes="100vw">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Manrope:wght@300;400;500;600&amp;family=Marck+Script&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<script>
+  document.documentElement.classList.add("js");
+  /* шрифти підключаємо скриптом, щоб вони не затримували появу сторінки */
+  (function(){
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Manrope:wght@300;400;500;600&family=Marck+Script&display=swap";
+    document.head.appendChild(link);
+  })();
+</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Manrope:wght@300;400;500;600&amp;family=Marck+Script&amp;display=swap"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "name": "Bali Atelier",
+  "description": "Приватна колекція нерухомості на Балі: особисто перевірені обʼєкти, перевірка документів PBG, супровід угоди.",
+  "url": "https://black-eagle666.github.io/bali-atelier/",
+  "logo": "https://black-eagle666.github.io/bali-atelier/icon-512.png",
+  "image": "https://black-eagle666.github.io/bali-atelier/og-preview.jpg",
+  "areaServed": {"@type": "Place", "name": "Балі, Індонезія"},
+  "knowsLanguage": "uk"
+}
+</script>
 <style>
   :root{
     --night:#0B1210;
@@ -62,6 +85,7 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
+  [hidden]{display:none !important;}
   img{max-width:100%;display:block;}
   a{color:inherit;text-decoration:none;}
   section{position:relative;}
@@ -308,6 +332,7 @@
   .ghost{position:absolute;top:-46px;right:0;font-family:'Playfair Display',serif;font-weight:400;
     font-size:clamp(90px,15vw,210px);letter-spacing:0.06em;color:rgba(239,231,218,0.045);line-height:1;
     pointer-events:none;user-select:none;text-transform:uppercase;}
+  .ghost::before{content:"ROI";}
   .roi-layout{display:grid;grid-template-columns:0.85fr 1.15fr;align-items:start;position:relative;}
   .roi-photo{position:relative;z-index:2;aspect-ratio:4/5;overflow:hidden;}
   .roi-photo img{position:absolute;top:-6%;left:0;width:100%;height:112%;object-fit:cover;}
@@ -326,7 +351,23 @@
   .roi-row.hl .roi-label{color:var(--gold-light);}
   .roi-row.hl .roi-fill{height:3px;margin-top:-0.5px;background:var(--gold);}
   .roi-row.hl .roi-val{color:var(--gold);font-size:23px;}
-  .roi-foot{margin-top:26px;font-size:11.5px;font-weight:300;line-height:1.7;color:rgba(239,231,218,0.4);max-width:520px;}
+  .roi-foot{margin-top:26px;font-size:12px;font-weight:300;line-height:1.7;color:rgba(239,231,218,0.62);max-width:520px;}
+
+  .roi-row.hl{border-bottom:none;}
+  /* фото супроводжує довгу панель, доки її гортають */
+  @media (min-width:1081px){ .roi{overflow:clip;} .roi-layout .roi-photo{position:sticky;top:110px;} }
+  .calc{margin-top:14px;padding-top:30px;border-top:1px solid rgba(194,162,107,0.35);}
+  .calc-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 20px;}
+  .calc-head label{font-size:14px;color:rgba(239,231,218,0.8);}
+  .calc-head b{font-family:'Playfair Display',serif;font-weight:400;font-size:28px;line-height:1.1;color:var(--cream);}
+  .calc input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:8px 0 6px;background:none;cursor:pointer;}
+  .calc input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--gold) var(--part,0%),rgba(239,231,218,0.2) var(--part,0%));}
+  .calc input::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--gold) var(--part,0%),rgba(239,231,218,0.2) var(--part,0%));}
+  .calc input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;background:var(--gold);border:5px solid var(--forest);box-shadow:0 0 0 1px var(--gold);}
+  .calc input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);border:5px solid var(--forest);box-shadow:0 0 0 1px var(--gold);}
+  .calc dl{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .calc dt{font-size:13px;color:rgba(239,231,218,0.7);}
+  .calc dd{font-family:'Playfair Display',serif;font-size:21px;line-height:1.3;color:var(--gold);margin-top:3px;white-space:nowrap;}
 
   /* ---------- Process ---------- */
   .process{background:var(--cream);padding:120px 0;}
@@ -370,6 +411,19 @@
   .testi-who b{display:block;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);}
   .testi-who span{font-size:11.5px;font-weight:300;color:var(--muted);letter-spacing:0.04em;}
 
+  /* ---------- Питання ---------- */
+  .faq{background:var(--cream);padding:120px 0;}
+  .faq .head .label{color:var(--forest-2);}
+  .faq-list{max-width:840px;margin:0 auto;border-top:1px solid rgba(34,49,43,0.16);}
+  .faq details{border-bottom:1px solid rgba(34,49,43,0.16);}
+  .faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 4px;cursor:pointer;list-style:none;
+    font-family:'Playfair Display',serif;font-size:20px;line-height:1.35;color:var(--forest);}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 6px 0 0;border-right:1.5px solid var(--forest);border-bottom:1.5px solid var(--forest);
+    transform:rotate(45deg);transition:transform .3s ease,margin .3s ease;}
+  .faq details[open] summary::after{transform:rotate(-135deg);margin-top:5px;}
+  .faq details p{padding:0 48px 26px 4px;font-size:15px;line-height:1.75;color:#4A5A52;max-width:70ch;}
+
   /* ---------- Final CTA ---------- */
   .final{padding:0;background:var(--night);}
   .final .wrap{padding-top:120px;padding-bottom:120px;}
@@ -382,13 +436,19 @@
   .final-form{display:flex;flex-direction:column;gap:0;}
   .final-form input{background:transparent;border:none;border-bottom:1px solid rgba(194,162,107,0.3);
     padding:18px 2px;color:var(--cream);font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;letter-spacing:0.04em;}
-  .final-form input::placeholder{color:rgba(239,231,218,0.4);letter-spacing:0.12em;text-transform:uppercase;font-size:10.5px;}
+  .final-form input::placeholder{color:rgba(239,231,218,0.62);opacity:1;letter-spacing:0.12em;text-transform:uppercase;font-size:10.5px;}
   .final-form input:focus{outline:none;border-bottom-color:var(--gold);}
   .final-form .btn{margin-top:30px;}
+  .final-form .form-consent,.pop-form .form-consent{margin-top:16px;max-width:none;font-size:12.5px;font-weight:400;line-height:1.6;color:rgba(239,231,218,0.66);}
+  .form-consent a,.final-direct a{color:var(--gold-light);border-bottom:1px solid var(--gold-line);}
+  .final-direct{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:22px;font-size:14px;font-weight:300;line-height:1.8;color:rgba(239,231,218,0.8);}
+  .pop-form .final-direct{margin-top:14px;font-size:13px;}
+  .final-direct [data-contact-links]{display:flex;flex-wrap:wrap;gap:4px 16px;}
 
   /* ---------- Footer ---------- */
   footer{background:var(--night);padding:0 0 0;border-top:1px solid rgba(194,162,107,0.15);}
   .foot-main{padding:64px 0 46px;text-align:center;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 22px;}
   .foot-brand{display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:34px;}
   .foot-brand .brand-name{font-size:13px;}
   .foot-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:38px;margin-bottom:30px;}
@@ -403,7 +463,7 @@
   .foot-social a:hover{background:var(--gold);color:var(--night);}
   .foot-bar{border-top:1px solid rgba(194,162,107,0.15);}
   .foot-bar .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding-top:22px;padding-bottom:22px;}
-  .foot-bar a,.foot-bar span{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(239,231,218,0.45);}
+  .foot-bar a,.foot-bar span{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(239,231,218,0.64);}
   .foot-bar .mail{color:var(--gold-light);letter-spacing:0.1em;}
 
 
@@ -428,15 +488,14 @@
   .pop-form{display:flex;flex-direction:column;}
   .pop-form input{background:transparent;border:none;border-bottom:1px solid rgba(194,162,107,0.3);
     padding:16px 2px;color:var(--cream);font-family:'Manrope',sans-serif;font-size:13px;font-weight:300;letter-spacing:0.04em;}
-  .pop-form input::placeholder{color:rgba(239,231,218,0.4);letter-spacing:0.12em;text-transform:uppercase;font-size:10.5px;}
+  .pop-form input::placeholder{color:rgba(239,231,218,0.62);opacity:1;letter-spacing:0.12em;text-transform:uppercase;font-size:10.5px;}
   .pop-form input:focus{outline:none;border-bottom-color:var(--gold);}
   .pop-form .btn{margin-top:30px;}
   .pop-note{margin-top:18px;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;
-    color:rgba(239,231,218,0.38);text-align:center;}
+    color:rgba(239,231,218,0.62);text-align:center;}
   .pop-for{color:var(--gold-light);font-size:14px;margin:-12px 0 14px;overflow-wrap:anywhere;}
   .form-error{margin-top:20px;padding:12px 14px;background:rgba(194,162,107,0.12);border:1px solid var(--gold-line);
     color:var(--cream);font-size:13.5px;line-height:1.6;}
-  .form-error[hidden],.pop-for[hidden]{display:none;}
   .final-form .btn[disabled],.pop-form .btn[disabled]{opacity:.6;cursor:default;}
   .pop-done{display:none;text-align:center;padding:16px 0 6px;}
   .pop-done.on{display:block;}
@@ -452,24 +511,23 @@
   .legal-h{font-family:'Playfair Display',serif;font-weight:400;text-transform:capitalize;
     font-variant-caps:small-caps;letter-spacing:0.02em;font-size:clamp(24px,3vw,36px);color:var(--cream);
     line-height:1.1;margin-bottom:8px;}
-  .legal-date{font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(239,231,218,.4);
+  .legal-date{font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(239,231,218,.62);
     padding-bottom:22px;border-bottom:1px solid rgba(194,162,107,.2);margin-bottom:26px;}
   .legal-body h3{font-family:'Manrope',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;
     text-transform:uppercase;color:var(--gold);margin:26px 0 10px;}
   .legal-body h3:first-child{margin-top:0;}
   .legal-body p,.legal-body li{font-size:13.5px;font-weight:300;line-height:1.85;color:rgba(239,231,218,.72);}
   .legal-body p+p{margin-top:10px;}
+  .legal-body ul+p{margin-top:14px;}
   .legal-body ul{margin:10px 0 0 18px;display:grid;gap:7px;}
   .legal-body b{color:var(--cream);font-weight:500;}
   .legal-body a{color:var(--gold-light);border-bottom:1px solid var(--gold-line);}
-  .legal-note{margin-top:26px;padding-top:20px;border-top:1px solid rgba(194,162,107,.2);
-    font-size:11.5px;font-weight:300;color:rgba(239,231,218,.45);line-height:1.7;}
 
   .cookie{position:fixed;left:24px;bottom:24px;z-index:380;width:min(420px,calc(100vw - 48px));
     background:var(--forest);border:1px solid var(--gold-line);padding:26px 26px 24px;
-    opacity:0;transform:translateY(20px);pointer-events:none;
-    transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
-  .cookie.show{opacity:1;transform:none;pointer-events:auto;}
+    opacity:0;visibility:hidden;transform:translateY(20px);pointer-events:none;
+    transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s .6s;}
+  .cookie.show{opacity:1;visibility:visible;transition-delay:0s;transform:none;pointer-events:auto;}
   .cookie p{font-size:12.5px;font-weight:300;line-height:1.75;color:rgba(239,231,218,.72);margin-bottom:18px;}
   .cookie a{color:var(--gold-light);border-bottom:1px solid var(--gold-line);}
   .cookie-row{display:flex;gap:10px;flex-wrap:wrap;}
@@ -544,6 +602,9 @@
     .break{background-attachment:scroll;}
   }
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+  .skip{position:fixed;left:16px;top:-80px;z-index:500;padding:14px 20px;background:var(--gold);color:var(--night);font-size:14px;font-weight:600;}
+  .skip:focus{top:16px;}
+  main:focus{outline:none;}
 
   /* ============================================================
      ЗОБРАЖЕННЯ ЯК <img>: вантажаться ліниво й потрібного розміру
@@ -611,7 +672,7 @@
     .hero-note img{width:56px;height:56px;}
     .hero-count b{font-size:28px;}
 
-    .why,.collection,.process,.about,.testi{padding:84px 0;}
+    .why,.collection,.process,.about,.testi,.faq{padding:84px 0;}
     .roi{padding:64px 0 84px;}
     .final .wrap{padding-top:84px;padding-bottom:84px;}
     .head{margin-bottom:44px;}
@@ -636,6 +697,10 @@
     .about-cap{left:26px;bottom:22px;font-size:11px;letter-spacing:0.26em;}
 
     .testi-card p{font-size:17px;}
+    .calc dl{grid-template-columns:minmax(0,1fr);gap:10px;}
+    .calc dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;}
+    .faq summary{font-size:18px;padding:20px 2px;gap:18px;}
+    .faq details p{padding:0 8px 22px 2px;}
     .testi-card .quote{font-size:54px;}
 
     /* поле з текстом від 16px — iPhone не наближає сторінку при введенні */
@@ -697,6 +762,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Перейти до вмісту</a>
 
 <!-- ======= HEADER ======= -->
 <header id="siteHeader">
@@ -730,16 +796,15 @@
           <a class="m-link" href="#collection"><span class="m-num">02</span><span class="m-text">Колекція</span></a>
           <a class="m-link" href="#process"><span class="m-num">03</span><span class="m-text">Як це працює</span></a>
           <a class="m-link" href="#about"><span class="m-num">04</span><span class="m-text">Про агента</span></a>
-          <a class="m-link" href="#cta"><span class="m-num">05</span><span class="m-text">Приватний показ</span></a>
+          <a class="m-link" href="#faq"><span class="m-num">05</span><span class="m-text">Питання</span></a>
+          <a class="m-link" href="#cta"><span class="m-num">06</span><span class="m-text">Приватний показ</span></a>
         </nav>
 
         <div class="m-side">
           <span class="script script-sm">приватна колекція нерухомості</span>
-          <span class="label">Контакти</span>
-          <div class="m-contacts">
-            <a href="#">Telegram</a>
-            <a href="#">WhatsApp</a>
-            <a href="#">Email</a>
+          <div data-contacts hidden>
+            <span class="label">Контакти</span>
+            <div class="m-contacts" data-contact-links></div>
           </div>
           <div class="m-stat">
             <b>1000+</b>
@@ -758,6 +823,7 @@
 </div>
 
 <!-- ======= HERO ======= -->
+<main id="main" tabindex="-1">
 <div class="hero-track" id="heroTrack">
 <section class="hero" id="hero">
   <img class="bg-img hero-poster" alt="" decoding="async" fetchpriority="high"
@@ -792,7 +858,7 @@
              width="66" height="66" decoding="async" alt="Вілла з приватним басейном">
         <div>
           <b>Вілла Джаті, Чангу</b>
-          <span>Одна з трьох у поточній добірці</span>
+          <span>З поточної добірки</span>
         </div>
       </div>
       <div class="hero-count">
@@ -963,7 +1029,7 @@
       </article>
     </div>
 
-    <p class="collection-note reveal">Показую клієнтам лише те, у що вклала б власні гроші. Наступна добірка з'явиться, коли ці три об'єкти знайдуть господарів.</p>
+    <p class="collection-note reveal">Показую клієнтам лише те, у що вклала б власні гроші. Наступна добірка з'явиться, коли ці об'єкти знайдуть господарів.</p>
   </div>
 </section>
 
@@ -977,7 +1043,7 @@
 <!-- ======= ROI ======= -->
 <section class="roi" data-track="Дохідність">
   <div class="wrap">
-    <div class="ghost">ROI</div>
+    <div class="ghost" aria-hidden="true"></div>
     <div class="roi-layout">
       <div class="roi-photo reveal">
         <img data-parallax="0.06" loading="lazy" decoding="async" alt="Вілла з басейном на Балі"
@@ -1007,6 +1073,16 @@
           <div class="roi-val">10–12%</div>
         </div>
 
+        <div class="calc">
+          <div class="calc-head"><label for="calcSum">Скільки плануєте вкласти</label><b id="calcSumText">$105 000</b></div>
+          <input type="range" id="calcSum" min="100000" max="500000" step="5000" value="105000">
+          <dl>
+            <div><dt>Орієнтовно на рік</dt><dd id="calcYear">$10 500–12 600</dd></div>
+            <div><dt>У середньому на місяць</dt><dd id="calcMonth">$880–1 050</dd></div>
+          </dl>
+        </div>
+
+        <div class="roi-foot">Розрахунок за дохідності 10–12% річних. Це орієнтир, а не гарантія: сума залежить від сезону, курсу валют і роботи керуючої компанії.</div>
         <div class="roi-foot">* На основі фактичної заповнюваності керованих об'єктів добірки та відкритої ринкової аналітики нерухомості Балі за 2025–2026 роки.</div>
       </div>
     </div>
@@ -1082,6 +1158,44 @@
   </div>
 </section>
 
+<!-- ======= ПИТАННЯ ======= -->
+<section class="faq" id="faq" data-track="Питання">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="rule"></div>
+      <span class="label">Питання</span>
+      <h2 class="display">Що варто знати</h2>
+      <span class="script">до першого дзвінка</span>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>Чи може іноземець купити віллу на Балі?</summary>
+        <p>Так, але землю в повну власність (Hak Milik) в Індонезії оформлюють лише на її громадян. Іноземці користуються іншими формами: довгостроковою орендою (Hak Sewa), правом користування (Hak Pakai) або купівлею через компанію з іноземним капіталом (PT PMA). Яка підходить саме вам, залежить від мети й обʼєкта, тож визначаємо це до угоди разом із нотаріусом.</p>
+      </details>
+      <details>
+        <summary>Що таке PBG і чому його перевіряють першим?</summary>
+        <p>PBG — це дозвіл на будівництво. Будівлю без нього можуть визнати незаконною і знести, а здавати її в оренду офіційно не вийде. Тому дозвільні документи я дивлюся ще до того, як показую обʼєкт.</p>
+      </details>
+      <details>
+        <summary>Дохід 10–12% гарантований?</summary>
+        <p>Ні. Це орієнтир за фактичною заповнюваністю обʼєктів і відкритою аналітикою ринку. Реальна сума залежить від сезону, курсу валют, податків і роботи керуючої компанії. Розрахунок для конкретного обʼєкта я надсилаю разом із добіркою.</p>
+      </details>
+      <details>
+        <summary>Які витрати, крім ціни обʼєкта?</summary>
+        <p>Оформлення угоди в нотаріуса, податок на дохід від оренди, комісія керуючої компанії (зазвичай 15–20% доходу) та утримання вілли. Суми для обраного обʼєкта входять у розрахунок, щоб ви бачили їх до рішення.</p>
+      </details>
+      <details>
+        <summary>Чи треба прилітати на показ?</summary>
+        <p>Ні, подивитися обʼєкти можна й онлайн. Якщо плануєте поїздку на Балі, проведу показ на місці. Чи потрібна ваша присутність на самій угоді, залежить від форми оформлення.</p>
+      </details>
+      <details>
+        <summary>Хто займатиметься віллою, поки я вдома?</summary>
+        <p>Керуюча компанія: шукає гостей, заселяє їх, прибирає та ремонтує. Обʼєкт передається їй одразу після угоди, тож вирішувати побутові питання здалеку не доведеться.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ======= FINAL CTA ======= -->
 <section class="final" id="cta" data-track="Форма заявки">
   <div class="wrap">
@@ -1090,7 +1204,8 @@
         <span class="label">Наступний крок</span>
         <h2 class="display">Отримайте приватну</h2>
         <span class="script">добірку колекції</span>
-        <p>Надішлю характеристики всіх трьох об'єктів, розрахунок реальної дохідності і доступні дати приватного показу.</p>
+        <p>Надішлю характеристики об'єктів добірки, розрахунок реальної дохідності і доступні дати приватного показу.</p>
+        <div class="final-direct" data-contacts hidden><span>Або напишіть одразу:</span><span data-contact-links></span></div>
       </div>
       <div>
         <form class="final-form" id="finalForm">
@@ -1099,6 +1214,7 @@
           <input type="email" name="email" placeholder="Email" aria-label="Email, необов'язково" autocomplete="email" maxlength="120">
           <div class="form-error" role="alert" hidden></div>
           <button type="submit" class="btn btn-fill">Отримати добірку</button>
+          <p class="form-consent">Натискаючи кнопку, ви погоджуєтесь із <a href="#" data-legal="privacy">політикою конфіденційності</a>.</p>
         </form>
         <div class="pop-done" id="finalDone" role="status">
           <b>Дякую</b>
@@ -1108,6 +1224,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ======= FOOTER ======= -->
 <footer>
@@ -1119,24 +1237,23 @@
       </svg>
       <span class="brand-name">Bali Atelier</span>
     </a>
-<span class="foot-col-title">Навігація</span>
-    <nav class="foot-nav">
+    <span class="foot-col-title">Навігація</span>
+    <nav class="foot-nav" aria-label="Розділи сайту">
       <a href="#why">Чому Балі</a>
       <a href="#collection">Колекція</a>
       <a href="#process">Як це працює</a>
       <a href="#about">Про агента</a>
+      <a href="#faq">Питання</a>
     </nav>
-    <span class="foot-col-title">Контакти</span>
-    <nav class="foot-nav foot-contacts">
-      <a href="#">Telegram</a>
-      <a href="#">WhatsApp</a>
-      <a href="#">Email</a>
-    </nav>
+    <div data-contacts hidden>
+      <span class="foot-col-title">Контакти</span>
+      <nav class="foot-nav foot-contacts" aria-label="Контакти" data-contact-links></nav>
+    </div>
   </div>
   <div class="foot-bar">
     <div class="wrap">
-      <span>© 2026 Bali Atelier. Приватна колекція нерухомості.</span>
-      <span><a href="#" class="mail" data-legal="terms">Умови</a> · <a href="#" class="mail" data-legal="privacy">Конфіденційність</a></span>
+      <span>© <span id="year">2026</span> Bali Atelier. Приватна колекція нерухомості.</span>
+      <span class="foot-links"><a href="#" class="mail" data-legal="terms">Умови</a><a href="#" class="mail" data-legal="privacy">Конфіденційність</a><a href="#" class="mail" id="cookieAgain">Налаштування cookie</a></span>
     </div>
   </div>
 </footer>
@@ -1152,7 +1269,7 @@
     <span class="label">Наступний крок</span>
     <h2 class="display" id="popTitle">Отримайте приватну</h2>
     <span class="script">добірку колекції</span>
-    <p>Надішлю характеристики всіх трьох об'єктів, розрахунок реальної дохідності і доступні дати приватного показу.</p>
+    <p>Надішлю характеристики об'єктів добірки, розрахунок реальної дохідності і доступні дати приватного показу.</p>
     <div class="pop-for" id="popFor" hidden></div>
     <form class="pop-form" id="popForm">
       <input type="text" name="name" placeholder="Ваше ім'я" aria-label="Ваше ім'я" autocomplete="name" maxlength="80" required>
@@ -1160,6 +1277,8 @@
       <input type="email" name="email" placeholder="Email" aria-label="Email, необов'язково" autocomplete="email" maxlength="120">
       <div class="form-error" role="alert" hidden></div>
       <button type="submit" class="btn btn-fill">Отримати добірку</button>
+      <p class="form-consent">Натискаючи кнопку, ви погоджуєтесь із <a href="#" data-legal="privacy">політикою конфіденційності</a>.</p>
+      <div class="final-direct" data-contacts hidden><span>Або напишіть одразу:</span><span data-contact-links></span></div>
       <div class="pop-note">Відповідаю особисто протягом дня</div>
     </form>
     <div class="pop-done" id="popDone" role="status">
@@ -1175,16 +1294,16 @@
   <div class="pop-box legal">
     <button class="pop-close" data-pop-close aria-label="Закрити">✕</button>
     <div class="legal-h" id="privTitle">Політика конфіденційності</div>
-    <div class="legal-date">Редакція від 3 серпня 2026 року</div>
+    <div class="legal-date">Редакція від 31 грудня 2026 року</div>
     <div class="legal-body">
-      <h3>Хто обробляє ваші дані</h3>
-      <p>Власником сайту та розпорядником персональних даних є <b>[ФОП / назва компанії]</b>, <b>[реєстраційний номер]</b>, адреса: <b>[адреса]</b>. Звʼязок з питань персональних даних — <a href="mailto:[email]">[email]</a>.</p>
+      <h3>Хто відповідає за ваші дані</h3>
+      <p id="legalOwner">Сайт веде Bali Atelier. Щоб поставити питання про свої дані, залиште звернення через форму на цьому сайті.</p>
 
       <h3>Які дані ми збираємо</h3>
       <ul>
-        <li>Дані, які ви залишаєте у формі заявки: імʼя, номер у Telegram або WhatsApp, електронна пошта.</li>
-        <li>Технічні дані, які браузер передає автоматично: IP-адреса, тип пристрою й браузера, сторінка переходу, час візиту.</li>
-        <li>Дані аналітики відвідувань, якщо на сайті підключені відповідні сервіси.</li>
+        <li>Те, що ви пишете у формі заявки: імʼя, контакт у Telegram або WhatsApp, пошта, якщо ви її вказали, і обʼєкт, який вас зацікавив.</li>
+        <li>Статистику відвідувань: які розділи й обʼєкти переглянули, чи відкривали форму, тип пристрою, сайт, з якого ви прийшли, і випадковий номер відвідувача. Без імені та без IP-адреси.</li>
+        <li>Відбиток IP-адреси, щоб захистити форму й лічильник відвідувань від спаму. Саму адресу ми не записуємо, а відбиток видаляється протягом двох діб.</li>
       </ul>
       <p>Ми не збираємо платіжні реквізити, документи, що посвідчують особу, та будь-які особливі категорії даних.</p>
 
@@ -1192,37 +1311,41 @@
       <ul>
         <li>щоб надіслати вам добірку обʼєктів і відповісти на звернення;</li>
         <li>щоб узгодити дату приватного показу;</li>
-        <li>щоб покращувати роботу сайту на підставі знеособленої статистики.</li>
+        <li>щоб бачити, які розділи сайту корисні, і покращувати його.</li>
       </ul>
-      <p>Ми не використовуємо ваші дані для автоматизованого прийняття рішень і не формуємо на їх основі профілів.</p>
+      <p>Ми не ухвалюємо на основі ваших даних автоматичних рішень і не складаємо профілів.</p>
 
       <h3>На якій підставі</h3>
-      <p>Обробка відбувається на підставі вашої згоди, наданої в момент відправлення форми, а також законного інтересу власника сайту у відповіді на звернення потенційного клієнта. Правова основа — Закон України «Про захист персональних даних» та, для відвідувачів з ЄС, Загальний регламент про захист даних (GDPR).</p>
+      <p>Заявку ми обробляємо за вашою згодою, яку ви даєте, коли надсилаєте форму, і щоб відповісти на ваше звернення. Захист від спаму та статистика без імен спираються на законний інтерес власника сайту. Правова основа: Закон України «Про захист персональних даних» і, для відвідувачів з ЄС, Загальний регламент про захист даних (GDPR).</p>
 
       <h3>Скільки зберігаємо</h3>
-      <p>Заявки зберігаються до <b>24 місяців</b> з моменту останнього контакту, після чого видаляються. Ви можете попросити видалити їх раніше — ми зробимо це протягом 30 днів.</p>
+      <p>Заявки зберігаються до <b>24 місяців</b>, статистика — до <b>13 місяців</b>, після чого видаляються автоматично. Ви можете попросити видалити свою заявку раніше, ми зробимо це протягом 30 днів.</p>
 
       <h3>Кому передаємо</h3>
-      <p>Дані не продаються й не передаються третім особам для маркетингу. Доступ можливий лише у постачальників технічних послуг, якими ми користуємось: хостинг, сервіс розсилання, месенджери, аналітика. Кожен з них обробляє дані за нашим дорученням і зобовʼязаний забезпечувати їх захист. Дані можуть бути передані на вимогу уповноважених державних органів у випадках, передбачених законом.</p>
+      <p>Дані не продаються й не передаються третім особам для реклами. Сайт працює на технічних сервісах:</p>
+      <ul>
+        <li>Supabase зберігає заявки та статистику;</li>
+        <li>GitHub Pages показує сторінки сайту;</li>
+        <li>Google Fonts, Cloudinary та Unsplash віддають шрифти, фото й відео.</li>
+      </ul>
+      <p>Щоб віддати вам сторінку, ці сервіси бачать IP-адресу вашого пристрою. Їхні сервери можуть бути за межами України та ЄС. Відповідаємо ми в месенджері або на пошту, яку ви вказали. Дані можуть бути передані державним органам, якщо цього вимагає закон.</p>
 
       <h3>Ваші права</h3>
       <ul>
         <li>дізнатися, які саме дані про вас зберігаються;</li>
         <li>виправити неточні або доповнити неповні дані;</li>
         <li>вимагати видалення даних або обмеження їх обробки;</li>
-        <li>відкликати згоду в будь-який момент;</li>
+        <li>заперечити проти обробки або відкликати згоду в будь-який момент;</li>
         <li>отримати копію своїх даних у зручному форматі;</li>
         <li>подати скаргу до Уповноваженого Верховної Ради України з прав людини або до наглядового органу своєї країни.</li>
       </ul>
-      <p>Щоб скористатися будь-яким із цих прав, напишіть на <a href="mailto:[email]">[email]</a>. Ми відповідаємо протягом 30 днів.</p>
+      <p id="legalRights">Щоб скористатися будь-яким із цих прав, залиште звернення через форму на цьому сайті. Ми відповідаємо протягом 30 днів.</p>
 
-      <h3>Файли cookie</h3>
-      <p>Сайт використовує технічні cookie, потрібні для його роботи, і аналітичні — щоб розуміти, які розділи цікаві відвідувачам. Аналітичні cookie вмикаються лише після вашої згоди у відповідному повідомленні. Ви можете будь-коли видалити cookie або заборонити їх у налаштуваннях браузера — сайт продовжить працювати, але деякі функції можуть стати менш зручними.</p>
+      <h3>Cookie і памʼять браузера</h3>
+      <p>Сайт запамʼятовує у вашому браузері ваш вибір у повідомленні про cookie. Якщо ви натиснули «Приймаю», він також зберігає у браузері випадковий номер відвідувача, щоб не рахувати вас двічі. Без згоди номер діє, лише поки відкрита сторінка, у браузері не лишається, а наступного разу буде іншим. Змінити вибір можна будь-коли: посилання «Налаштування cookie» внизу сторінки.</p>
 
-      <h3>Безпека і зміни</h3>
-      <p>Ми вживаємо технічних та організаційних заходів для захисту даних від втрати й несанкціонованого доступу. Політику може бути оновлено — актуальна редакція завжди доступна на цій сторінці, дата вгорі показує момент останньої зміни.</p>
-
-      <div class="legal-note">⚠️ Це шаблон. Перед публікацією замініть поля у квадратних дужках на свої реквізити й покажіть текст юристу — вимоги залежать від того, де зареєстрований бізнес і звідки приходять відвідувачі.</div>
+      <h3>Зміни</h3>
+      <p>Політику може бути оновлено. Чинна редакція завжди на цій сторінці, дата вгорі показує останню зміну.</p>
     </div>
   </div>
 </div>
@@ -1259,7 +1382,6 @@
       <h3>Зміни та застосовне право</h3>
       <p>Умови можуть змінюватися; чинною є редакція, опублікована на цій сторінці. До відносин застосовується законодавство України, якщо інше не встановлено обовʼязковими нормами країни вашого проживання. Спори вирішуються шляхом переговорів, а якщо домовитись не вдалося — у порядку, передбаченому законом.</p>
 
-      <div class="legal-note">⚠️ Це шаблон. Перед публікацією узгодьте текст із юристом і додайте свої реквізити — особливо пункти про оферту, дохідність і юрисдикцію.</div>
     </div>
   </div>
 </div>
@@ -1361,6 +1483,15 @@
   var header = document.getElementById("siteHeader");
   addEventListener("scroll", function(){ header.classList.toggle("scrolled", scrollY > 40); }, {passive:true});
 
+  /* Tab ходить по колу всередині відкритого вікна; сховані елементи пропускаємо */
+  function cycleFocus(e, nodes){
+    var items = [].slice.call(nodes).filter(function(n){ return n.offsetParent !== null && !n.disabled; });
+    if(!items.length) return;
+    e.preventDefault();
+    var i = items.indexOf(document.activeElement), next = i < 0 ? (e.shiftKey ? items.length - 1 : 0) : i + (e.shiftKey ? -1 : 1);
+    items[(next + items.length) % items.length].focus();
+  }
+
   /* ---------- бургер-меню ---------- */
   var menu = document.getElementById("menu"), menuBtn = document.getElementById("menuBtn");
   function openMenu(){ menuReady(); menu.classList.add("open"); document.body.classList.add("menu-open");
@@ -1371,11 +1502,7 @@
   menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape" && menu.classList.contains("open")) closeMenu();
-    if(e.key === "Tab" && menu.classList.contains("open")){
-      var items = [menuBtn].concat([].slice.call(menu.querySelectorAll("a")));
-      var i = items.indexOf(document.activeElement);
-      if(i > -1){ e.preventDefault(); items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus(); }
-    }
+    if(e.key === "Tab" && menu.classList.contains("open")) cycleFocus(e, [menuBtn].concat([].slice.call(menu.querySelectorAll("a"))));
   });
 
   /* ---------- заголовки збираються по словах ---------- */
@@ -1505,6 +1632,71 @@
         /* база недоступна — лишаються позиції, вписані в сторінку */
         if(window.console) console.warn("Bali Atelier: позиції з бази не завантажились", err);
       });
+  })();
+
+  /* ---------- контакти й реквізити: власник заповнює їх у кабінеті ----------
+     Поки поле порожнє, посилання на сайті немає зовсім. */
+  var CONTACT_HREF = {
+    telegram:function(v){ return /^[a-z]\w{3,31}$/i.test(v) ? "https://t.me/" + v : ""; },
+    whatsapp:function(v){ return /^[1-9]\d{7,14}$/.test(v) ? "https://wa.me/" + v : ""; },
+    email:function(v){ return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v) ? "mailto:" + encodeURIComponent(v).replace("%40", "@") : ""; }
+  };
+  var CONTACT_NAME = {telegram:"Telegram", whatsapp:"WhatsApp", email:"Email"};
+  function contactLinks(data){
+    return Object.keys(CONTACT_HREF).map(function(kind){ return [kind, CONTACT_HREF[kind](data[kind] || "")]; })
+      .filter(function(pair){ return pair[1]; })
+      .map(function(pair){
+        var a = el("a", "", CONTACT_NAME[pair[0]]);
+        a.href = pair[1];
+        if(pair[0] !== "email"){ a.target = "_blank"; a.rel = "noopener"; }
+        return a;
+      });
+  }
+  function showContacts(data){
+    document.querySelectorAll("[data-contact-links]").forEach(function(box){ box.replaceChildren.apply(box, contactLinks(data)); });
+    document.querySelectorAll("[data-contacts]").forEach(function(box){ box.hidden = !contactLinks(data).length; });
+  }
+  function mailLink(data){
+    var a = el("a", "", data.email);
+    a.href = CONTACT_HREF.email(data.email);
+    return a;
+  }
+  function showOwner(data){
+    var hasMail = !!CONTACT_HREF.email(data.email || "");
+    if(data.company){
+      var owner = document.getElementById("legalOwner"), details = [data.reg_number, data.address ? "адреса: " + data.address : ""].filter(Boolean);
+      owner.textContent = "Власник сайту та володілець персональних даних: ";
+      owner.append(el("b", "", data.company), (details.length ? ", " + details.join(", ") : "") + ". ");
+      if(hasMail) owner.append("Питання про ваші дані: ", mailLink(data), ".");
+      else owner.append("Питання про ваші дані можна поставити через форму на цьому сайті.");
+    }
+    if(hasMail) document.getElementById("legalRights").replaceChildren("Щоб скористатися будь-яким із цих прав, напишіть на ", mailLink(data), ". Ми відповідаємо протягом 30 днів.");
+  }
+  fetch(SB_URL + "/rest/v1/site_settings?select=telegram,whatsapp,email,company,reg_number,address", {headers:{"apikey":SB_KEY}})
+    .then(function(res){ if(!res.ok) throw new Error("site_settings " + res.status); return res.json(); })
+    .then(function(rows){ if(rows && rows[0]){ showContacts(rows[0]); showOwner(rows[0]); } })
+    .catch(function(err){ console.warn("Bali Atelier: контакти не завантажились", err); });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- скільки може приносити вілла ---------- */
+  (function(){
+    var RATE_MIN = 0.10, RATE_MAX = 0.12, MONTHS = 12;
+    var input = document.getElementById("calcSum");
+    function money(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); }
+    function range(sum, parts, round){
+      return "$" + [RATE_MIN, RATE_MAX].map(function(rate){ return money(Math.round(sum * rate / parts / round) * round); }).join("–");
+    }
+    function update(){
+      var sum = Number(input.value), year = range(sum, 1, 100);
+      document.getElementById("calcSumText").textContent = "$" + money(sum);
+      document.getElementById("calcYear").textContent = year;
+      document.getElementById("calcMonth").textContent = range(sum, MONTHS, 10);
+      input.style.setProperty("--part", (sum - input.min) / (input.max - input.min) * 100 + "%");
+      input.setAttribute("aria-valuetext", "$" + money(sum) + ", орієнтовно " + year + " на рік");
+    }
+    input.addEventListener("input", update);
+    update();
   })();
 
   /* страховка: контент не лишається схованим */
@@ -1715,9 +1907,11 @@
       var c = box.querySelector(".pop-close");
       if(c) setTimeout(function(){ c.focus(); }, 350);
     }
+    function openBox(){ return document.querySelector(".pop.open .legal"); }
     function closeAll(){
       Object.keys(map).forEach(function(k){ if(map[k]) map[k].classList.remove("open"); });
-      document.body.classList.remove("pop-open");
+      /* під правовим вікном може лишатися відкрита форма заявки */
+      document.body.classList.toggle("pop-open", !!document.querySelector(".pop.open"));
       if(openerEl && openerEl.focus) openerEl.focus();
     }
 
@@ -1735,7 +1929,11 @@
       });
     });
     document.addEventListener("keydown", function(e){
-      if(e.key === "Escape") closeAll();
+      var box = openBox();
+      if(!box || (e.key !== "Escape" && e.key !== "Tab")) return;
+      e.stopImmediatePropagation(); /* клавіша належить верхньому вікну, а не формі під ним */
+      if(e.key === "Escape") return closeAll();
+      cycleFocus(e, box.querySelectorAll("button, a[href]"));
     });
 
     /* cookie: показуємо, поки вибір не зроблено */
@@ -1744,9 +1942,19 @@
       try{
         localStorage.setItem("ba-cookie", v);
         if(v === "all") localStorage.setItem("ba-vid", visitorId);
+        else localStorage.removeItem("ba-vid");
       }catch(err){}
+      var hadFocus = bar.contains(document.activeElement);
       bar.classList.remove("show");
+      if(hadFocus && again) again.focus({preventScroll:true});
     }
+    var again = null; /* посилання, з якого вікно відкрили вдруге */
+    document.getElementById("cookieAgain").addEventListener("click", function(e){
+      e.preventDefault();
+      again = e.currentTarget;
+      bar.classList.add("show");
+      document.getElementById("cookieYes").focus({preventScroll:true});
+    });
     var saved = null;
     try{ saved = localStorage.getItem("ba-cookie"); }catch(err){}
     if(!saved) setTimeout(function(){ bar.classList.add("show"); }, 1800);
@@ -1888,14 +2096,7 @@
     document.getElementById("popClose").addEventListener("click", closePop);
     document.addEventListener("keydown", function(e){
       if(e.key === "Escape" && pop.classList.contains("open")) closePop();
-      if(e.key === "Tab" && pop.classList.contains("open")){
-        var items = [].slice.call(box.querySelectorAll("button, input, a"))
-                      .filter(function(i){ return i.offsetParent !== null; });
-        if(!items.length) return;
-        var i = items.indexOf(document.activeElement);
-        e.preventDefault();
-        items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
-      }
+      if(e.key === "Tab" && pop.classList.contains("open")) cycleFocus(e, box.querySelectorAll("button, input, a"));
     });
 
     wireRequestForm(form, function(){ sentProperty = propertyId; return propertyId; }, function(){
@@ -1910,7 +2111,8 @@
 
     /* --- AUTO: один показ після 65% сторінки --- */
     function auto(){
-      if(shown) return;
+      if(shown || document.getElementById("finalDone").classList.contains("on")) return;
+      if(document.getElementById("finalForm").contains(document.activeElement)) return; /* людина вже пише в нижній формі */
       var max = document.body.scrollHeight - innerHeight;
       if(max > 0 && scrollY / max > 0.65){
         openPop(null);

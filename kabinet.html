@@ -2,6 +2,8 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
+<!-- Дозволяє лише скрипт цієї сторінки й одну бібліотеку. Після правки скрипта запустити csp.py (коміт про це нагадає). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yJ5fODqFPsQY6yU0/ZS9fGoGRL/shHRhtaPZFgmYUSw=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; connect-src https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Кабінет — Bali Atelier</title>
 <meta name="robots" content="noindex,nofollow">
@@ -24,6 +26,7 @@
     --nav-h:0px;--ease:cubic-bezier(.4,0,.2,1);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
+  fieldset{border:none;min-width:0;}
   [hidden]{display:none !important;}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;
@@ -201,6 +204,13 @@
   .msg{margin-top:18px;padding:13px 16px;font-size:14.5px;background:#F3ECDF;color:var(--ink);}
   .msg.err{background:var(--danger-wash);color:var(--danger);}
 
+  .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;}
+  .contacts .panel{order:0;}
+  .contacts-fields{margin-top:24px;}
+  .contacts-fields .field:last-child{margin-bottom:0;}
+  .contacts-foot{grid-column:1/-1;}
+  .contacts-foot .msg{margin:0 0 18px;}
+
   .ask{width:min(480px,calc(100vw - 32px));padding:30px 30px 26px;}
   .ask h2{font-size:27px;margin-bottom:10px;overflow-wrap:anywhere;}
   .ask p{color:var(--ink-2);}
@@ -307,8 +317,13 @@
     .editor form{grid-template-columns:340px minmax(0,1fr);}
     .editor-look,.editor-fields{padding-left:24px;padding-right:24px;}
   }
+  @media (min-width:761px) and (max-width:940px){ .top .wrap{gap:26px;} .nav{gap:26px;} .brand,.nav button{white-space:nowrap;}
+    .top-link{padding:0;width:44px;justify-content:center;} .top-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} }
   @media (max-width:760px){
     :root{--nav-h:64px;}
+    .contacts{grid-template-columns:minmax(0,1fr);gap:18px;}
+    .contacts .panel{padding:22px 18px 24px;}
+    .contacts-foot .btn{width:100%;}
     .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
     .top .wrap{height:60px;gap:12px;}
     .top-link{padding:0;width:44px;justify-content:center;}
@@ -370,6 +385,7 @@
   <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4.5 6.5 12 13l7.5-6.5"/></symbol>
   <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V6M17 16v-7"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M4 5.5h16v13H4zM9 12.4a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8zM6.2 15.6c.6-1.3 1.6-1.9 2.8-1.9s2.2.6 2.8 1.9M14.5 10h3M14.5 13.5h3"/></symbol>
   <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
   <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 5H5v14h5M10 12h10M16 8l4 4-4 4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -415,17 +431,16 @@
       <div class="field">
         <label class="field-name" for="authPass" id="passLabel">Пароль</label>
         <div class="pass">
-          <input class="input" type="password" id="authPass" name="password" autocomplete="current-password" minlength="8" aria-describedby="passHint" required>
+          <input class="input" type="password" id="authPass" name="password" autocomplete="current-password" aria-describedby="passHint" required>
           <button type="button" class="icon-btn" id="passShow" aria-label="Показати пароль" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
         </div>
-        <small class="hint" id="passHint" hidden>Щонайменше 8 символів.</small>
+        <small class="hint" id="passHint" hidden>Щонайменше 10 символів.</small>
       </div>
       <div class="msg" id="authMsg" role="status" hidden></div>
       <button type="submit" class="btn btn-fill" id="authSubmit">Увійти</button>
     </form>
     <div class="gate-links">
       <button type="button" class="link" id="forgotBtn">Забули пароль?</button>
-      <button type="button" class="link" id="modeBtn">Створити акаунт</button>
     </div>
   </div></div>
 </section>
@@ -452,6 +467,7 @@
         <button type="button" data-tab="props" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Колекція</button>
         <button type="button" data-tab="requests"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Заявки<b class="badge" id="newBadge" hidden><span id="newCount"></span><span class="sr"> нових</span></b></span></button>
         <button type="button" data-tab="stats"><svg class="icon" aria-hidden="true"><use href="#i-stats"/></svg>Статистика</button>
+        <button type="button" data-tab="contacts"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>Контакти</button>
       </nav>
       <div class="top-side">
         <a class="top-link" href="./" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg><span>Відкрити сайт</span></a>
@@ -485,6 +501,58 @@
         <summary>Опрацьовані: <span id="doneCount"></span></summary>
         <ul class="requests" id="doneRequests"></ul>
       </details>
+    </section>
+
+    <section id="tabContacts" aria-labelledby="contactsTitle" hidden>
+      <div class="head">
+        <div>
+          <h1 class="display" id="contactsTitle">Контакти</h1>
+          <p id="contactsLead">Завантажуємо…</p>
+        </div>
+      </div>
+      <ul class="grid" id="contactsFail" hidden></ul>
+      <form class="contacts" id="contactsForm" novalidate hidden>
+        <fieldset class="panel" id="contactsFields" aria-labelledby="contactsFieldsTitle">
+          <h2 class="display" id="contactsFieldsTitle">Де вам написати</h2>
+          <p>Посилання зʼявляться в меню сайту, біля форми заявки та внизу сторінки. Порожнє поле на сайті не показується.</p>
+          <div class="contacts-fields">
+            <div class="field" id="box_telegram"><label class="field-name" for="s_telegram">Telegram</label>
+              <input class="input" id="s_telegram" name="telegram" aria-describedby="telegram_hint telegramError" type="text" maxlength="60" placeholder="@bali_atelier" autocapitalize="none" autocomplete="off" spellcheck="false">
+              <small class="hint" id="telegram_hint">Імʼя користувача або посилання t.me.</small>
+              <small class="hint is-error" id="telegramError" role="alert" hidden></small></div>
+            <div class="field" id="box_whatsapp"><label class="field-name" for="s_whatsapp">WhatsApp</label>
+              <input class="input" id="s_whatsapp" name="whatsapp" aria-describedby="whatsapp_hint whatsappError" type="tel" maxlength="30" placeholder="+380 67 111 22 33" autocomplete="off">
+              <small class="hint" id="whatsapp_hint">Номер із кодом країни.</small>
+              <small class="hint is-error" id="whatsappError" role="alert" hidden></small></div>
+            <div class="field" id="box_email"><label class="field-name" for="s_email">Пошта</label>
+              <input class="input" id="s_email" name="email" aria-describedby="email_hint emailError" type="email" maxlength="120" placeholder="name@gmail.com" autocapitalize="none" autocomplete="off" spellcheck="false">
+              <small class="hint" id="email_hint">Її також буде видно в політиці конфіденційності.</small>
+              <small class="hint is-error" id="emailError" role="alert" hidden></small></div>
+          </div>
+        </fieldset>
+        <fieldset class="panel" id="ownerFields" aria-labelledby="ownerFieldsTitle">
+          <h2 class="display" id="ownerFieldsTitle">Хто власник сайту</h2>
+          <p>Ці дані побачать усі, хто відкриє політику конфіденційності. Сайт збирає контакти людей, тому закон вимагає назвати, хто за них відповідає.</p>
+          <div class="contacts-fields">
+            <div class="field" id="box_company"><label class="field-name" for="s_company">ФОП або компанія</label>
+              <input class="input" id="s_company" name="company" aria-describedby="company_hint companyError" type="text" maxlength="120" placeholder="ФОП Прізвище Імʼя По батькові" autocomplete="off">
+              <small class="hint" id="company_hint">Повна назва, як у реєстрі.</small>
+              <small class="hint is-error" id="companyError" role="alert" hidden></small></div>
+            <div class="field" id="box_reg_number"><label class="field-name" for="s_reg_number">Реєстраційний номер</label>
+              <input class="input" id="s_reg_number" name="reg_number" aria-describedby="reg_number_hint reg_numberError" type="text" maxlength="60" autocomplete="off">
+              <small class="hint" id="reg_number_hint">Наприклад, код ЄДРПОУ. Особистий податковий номер сюди краще не писати.</small>
+              <small class="hint is-error" id="reg_numberError" role="alert" hidden></small></div>
+            <div class="field" id="box_address"><label class="field-name" for="s_address">Адреса</label>
+              <input class="input" id="s_address" name="address" aria-describedby="address_hint addressError" type="text" maxlength="200" autocomplete="off">
+              <small class="hint" id="address_hint">Адреса для листів.</small>
+              <small class="hint is-error" id="addressError" role="alert" hidden></small></div>
+          </div>
+        </fieldset>
+        <div class="contacts-foot">
+          <div class="msg err" id="contactsMsg" role="alert" hidden></div>
+          <button type="submit" class="btn btn-fill" id="contactsSave">Зберегти контакти</button>
+        </div>
+      </form>
     </section>
 
     <section id="tabStats" aria-labelledby="statsTitle" hidden>
@@ -626,7 +694,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<!-- integrity: якщо файл на чужому сервері підмінять, браузер його не запустить -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" integrity="sha384-sLWJsCmP+Z4Qn+HgF7Hi64Djta4fZMu0fcgi3uUL3GFV/ubx2G86LPOuMf7+ZIyX" crossorigin="anonymous"></script>
 <script>
 (function(){
   "use strict";
@@ -637,7 +706,7 @@
   const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
   const PHOTO_MAX_WIDTH = 1400, PHOTO_QUALITY = 0.82, THUMB_WIDTH = 200;
   const BAD_PHOTO = "Не вдалося прочитати фото. Спробуйте інше, у форматі JPG або PNG.";
-  const MIN_PASSWORD = 8, MAX_SPECS = 6, MAX_SPEC = 60, MAX_DESC = 400;
+  const MIN_PASSWORD = 10, MAX_SPECS = 6, MAX_SPEC = 60, MAX_DESC = 400;
   const TOAST_MS = 3600, TOAST_LINK_MS = 7000, DB_CHECK_MS = 12000;
   const EACH_DAY_LABEL = 7, DENSE_DAYS = 45, MAX_TICKS = 4;
 
@@ -664,14 +733,19 @@
   const plural = (n, one, few, many) => ({one, few})[pluralRules.select(n)] || many;
   const number = n => new Intl.NumberFormat("uk-UA").format(n || 0);
 
+  /* кабінет не відкривається всередині чужої сторінки: там кнопки можна було б підставити під чужі */
+  if(window.top !== window.self){ document.body.replaceChildren(); return; }
+
   if(!window.supabase){
     show($("viewLoad"), false);
     show($("viewDown"), true);
     $("downRetry").addEventListener("click", () => location.reload());
     return;
   }
+  /* лист привів сюди з позначками в адресі; бібліотека їх прибирає, тому читаємо до неї */
+  const mailLink = new URLSearchParams(location.hash.slice(1));
   const db = window.supabase.createClient(SB_URL, SB_KEY);
-  let state = {props:[], requests:null, topProps:[], days:30, mode:"in", recovering:false, tab:"props"};
+  let state = {props:[], requests:null, settings:null, topProps:[], days:30, mode:"in", recovering:["invite", "recovery"].includes(mailLink.get("type")), staleLink:mailLink.has("error_code"), tab:"props"};
   const setState = patch => { state = {...state, ...patch}; };
 
   /* ---------- повідомлення ---------- */
@@ -681,7 +755,7 @@
     box.replaceChildren(el("span", "", text));
     if(link){
       const a = el("a", "", "Подивитися на сайті");
-      a.href = "./#collection"; a.target = "_blank"; a.rel = "noopener";
+      a.href = link === true ? "./#collection" : link; a.target = "_blank"; a.rel = "noopener";
       box.append(a);
     }
     box.classList.toggle("err", error);
@@ -700,9 +774,10 @@
     const m = (err && (err.message || err.error_description)) || "";
     if(/Invalid login credentials/i.test(m)) return "Неправильна пошта або пароль.";
     if(/Email not confirmed/i.test(m)) return "Пошту ще не підтверджено. Відкрийте лист і натисніть посилання в ньому.";
-    if(/already registered|already been registered/i.test(m)) return "Така пошта вже зареєстрована. Поверніться до входу.";
     if(/rate limit|too many/i.test(m)) return "Забагато спроб. Зачекайте кілька хвилин і спробуйте знову.";
-    if(/Password should be/i.test(m)) return "Пароль закороткий або надто простий.";
+    if(/should be different/i.test(m)) return "Це ваш теперішній пароль. Придумайте інший.";
+    if(/session missing/i.test(m)) return "Посилання вже не діє. Натисніть «Забули пароль?», щоб отримати нове.";
+    if(/Password should/i.test(m)) return "Пароль закороткий або надто простий.";
     if(/row-level security|permission denied|forbidden/i.test(m)) return "Немає прав на цю дію.";
     if(isNetworkError(err)) return "Немає звʼязку з базою. Перевірте інтернет і спробуйте ще раз.";
     return m || "Не вдалося виконати дію. Спробуйте ще раз.";
@@ -733,11 +808,10 @@
     });
   }
 
-  /* ---------- вхід і реєстрація ---------- */
+  /* ---------- вхід; нових людей запрошує власник бази ---------- */
   const MODES = {
-    in:{title:"Вхід у кабінет", lead:"Колекція на сайті, заявки та статистика відвідувань.", pass:"Пароль", submit:"Увійти", other:"Створити акаунт"},
-    up:{title:"Новий акаунт", lead:"Після реєстрації доступ до кабінету відкривають окремо.", pass:"Придумайте пароль", submit:"Створити акаунт", other:"Уже є акаунт"},
-    new:{title:"Новий пароль", lead:"Придумайте новий пароль для входу в кабінет.", pass:"Новий пароль", submit:"Зберегти пароль", other:""}
+    in:{title:"Вхід у кабінет", lead:"Колекція на сайті, заявки та статистика відвідувань.", pass:"Пароль", submit:"Увійти"},
+    new:{title:"Новий пароль", lead:"Придумайте новий пароль для входу в кабінет.", pass:"Новий пароль", submit:"Зберегти пароль"}
   };
   function setMode(mode){
     setState({mode});
@@ -746,8 +820,6 @@
     $("authLead").textContent = m.lead;
     $("passLabel").textContent = m.pass;
     $("authSubmit").textContent = m.submit;
-    $("modeBtn").textContent = m.other;
-    show($("modeBtn"), mode !== "new");
     show($("fieldEmail"), mode !== "new");
     show($("forgotBtn"), mode === "in");
     show($("passHint"), mode !== "in");
@@ -761,22 +833,19 @@
   }
   function authRequest(mode, email, password){
     if(mode === "new") return db.auth.updateUser({password});
-    if(mode === "up") return db.auth.signUp({email, password, options:{emailRedirectTo:location.origin + location.pathname}});
     return db.auth.signInWithPassword({email, password});
   }
   function submitAuth(e){
     e.preventDefault();
     const email = $("authEmail").value.trim(), pass = $("authPass").value, mode = state.mode, btn = $("authSubmit");
     if(mode !== "new" && !isEmail(email)) return authError("Вкажіть пошту, наприклад name@gmail.com.", $("authEmail"));
-    if(pass.length < MIN_PASSWORD) return authError("Пароль має бути не коротший за " + MIN_PASSWORD + " символів.", $("authPass"));
+    if(!pass) return authError("Впишіть пароль.", $("authPass"));
+    if(mode === "new" && pass.length < MIN_PASSWORD) return authError("Пароль має бути не коротший за " + MIN_PASSWORD + " символів.", $("authPass"));
     btn.disabled = true; btn.classList.add("is-busy");
     authRequest(mode, email, pass).then(res => {
       if(res.error) throw res.error;
       $("authPass").value = "";
-      if(mode === "up" && !res.data.session){
-        return showMsg($("authMsg"), "Майже готово. На " + email + " надіслано лист: відкрийте його, натисніть посилання й поверніться сюди, щоб увійти.");
-      }
-      if(mode === "new"){ setState({recovering:false}); toast("Пароль змінено"); }
+      if(mode === "new"){ setState({recovering:false}); toast("Пароль збережено"); }
       return route();
     }).catch(err => authError(humanError(err)))
       .finally(() => { btn.disabled = false; btn.classList.remove("is-busy"); });
@@ -795,7 +864,16 @@
     $("passShow").setAttribute("aria-pressed", String(on));
     $("passShow").setAttribute("aria-label", on ? "Сховати пароль" : "Показати пароль");
   }
-  const signOut = () => db.auth.signOut().then(() => { forgetRequests(); return route(); }).catch(toastError);
+  async function signOut(){
+    if(settingsDirty()){
+      const answer = await ask({
+        title:"Вийти без збереження?", text:"Зміни в контактах зникнуть.",
+        actions:[{label:"Вийти без збереження", value:"drop", cls:"btn-danger"}, {label:"Повернутися до контактів", value:null, cls:"btn-plain", safe:true}]
+      });
+      if(answer !== "drop") return;
+    }
+    return db.auth.signOut().then(() => { forgetRequests(); forgetSettings(); return route(); }).catch(toastError);
+  }
 
   /* ---------- який екран показати ---------- */
   const VIEWS = {load:"viewLoad", down:"viewDown", auth:"viewAuth", wait:"viewWait", app:"viewApp"};
@@ -822,8 +900,14 @@
   async function route(){
     const {data} = await db.auth.getSession();
     const session = data && data.session;
-    if(state.recovering){ setMode("new"); return showView("auth"); }
-    if(!session){ setMode(state.mode === "new" ? "in" : state.mode); return showView("auth"); }
+    if(session && state.recovering){ setMode("new"); return showView("auth"); }
+    if(session && state.staleLink){ setState({staleLink:false}); toast("Посилання з листа вже не діє, але ви вже увійшли."); }
+    if(!session){
+      setMode("in");
+      showView("auth");
+      if(state.staleLink) showMsg($("authMsg"), "Посилання з листа вже не діє. Впишіть пошту й натисніть «Забули пароль?», щоб отримати нове.", true);
+      return setState({staleLink:false});
+    }
     const access = await db.rpc("is_admin");
     if(access.error && isNetworkError(access.error)) return showView("down");
     if(access.error){ setMode("in"); showView("auth"); return showMsg($("authMsg"), humanError(access.error), true); }
@@ -839,7 +923,7 @@
     if(event === "PASSWORD_RECOVERY"){ setState({recovering:true}); setMode("new"); showView("auth"); }
   });
 
-  const TABS = {props:"tabProps", requests:"tabRequests", stats:"tabStats"};
+  const TABS = {props:"tabProps", requests:"tabRequests", stats:"tabStats", contacts:"tabContacts"};
   function openTab(tab){
     setState({tab});
     $("nav").querySelectorAll("button").forEach(b => {
@@ -847,6 +931,7 @@
     });
     Object.entries(TABS).forEach(([key, id]) => show($(id), key === tab));
     if(tab === "stats") loadStats();
+    if(tab === "contacts" && !settingsDirty() && !$("contactsSave").disabled) loadSettings();
   }
   function rememberTab(tab){
     const url = new URL(location.href);
@@ -1457,6 +1542,97 @@
     show($("newBadge"), false);
   }
 
+  /* ---------- контакти й реквізити ---------- */
+  const SETTING_NAMES = ["telegram", "whatsapp", "email", "company", "reg_number", "address"];
+  const settingInput = name => $("s_" + name);
+  const typedSettings = () => Object.fromEntries(SETTING_NAMES.map(n => [n, settingInput(n).value.trim()]));
+  const shownSetting = (name, value) => value && name === "telegram" ? "@" + value : value && name === "whatsapp" ? "+" + value : value;
+  const settingsDirty = () => !!state.settings && SETTING_NAMES.some(n => typedSettings()[n] !== shownSetting(n, state.settings[n]));
+
+  /* власник може вставити @імʼя, посилання чи номер із пробілами; у базу йде чистий вигляд */
+  const PARSE_SETTING = {
+    telegram(text){
+      const found = text.match(/^(?:(?:https?:\/\/)?(?:www\.)?(?:t|telegram)\.me\/|@)?([a-z]\w{3,31})\/?$/i);
+      return found ? {value:found[1]} : {error:"Напишіть імʼя користувача, наприклад @bali_atelier. Його видно в налаштуваннях Telegram."};
+    },
+    whatsapp(text){
+      const digits = /^[+\d\s().-]+$/.test(text) ? phoneDigits(text) : "";
+      return /^[1-9]/.test(digits) ? {value:digits} : {error:"Напишіть номер із кодом країни, наприклад +380 67 111 22 33."};
+    },
+    email:text => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(text) ? {value:text} : {error:"Перевірте пошту, наприклад name@gmail.com."}
+  };
+  const parseSetting = (name, text) => !text || !PARSE_SETTING[name] ? {value:text} : PARSE_SETTING[name](text);
+
+  function settingError(name, text){
+    fieldError(name, text);
+    $("box_" + name).classList.toggle("has-error", !!text);
+    settingInput(name).setAttribute("aria-invalid", String(!!text));
+  }
+  function contactsSummary(data){
+    const missing = [
+      ...(data.telegram || data.whatsapp || data.email ? [] : ["жодного контакту"]),
+      ...(data.company ? [] : ["назви власника"])
+    ];
+    return missing.length ? "На сайті ще немає " + missing.join(" і ") + "." : "Усе основне заповнено й показується на сайті.";
+  }
+  function putSettings(data){
+    setState({settings:data});
+    SETTING_NAMES.forEach(n => { settingInput(n).value = shownSetting(n, data[n]); settingError(n, ""); });
+    $("contactsLead").textContent = contactsSummary(data);
+    showMsg($("contactsMsg"), "");
+    show($("contactsFail"), false);
+    show($("contactsForm"), true);
+  }
+  /* Перечитуємо щоразу, як відкривають вкладку: контакти могли змінити з іншого пристрою.
+     Відповідь, що запізнилась, не затирає ні нового запиту, ні вже набраного тексту. */
+  let settingsTicket = 0;
+  function forgetSettings(){ settingsTicket++; setState({settings:null}); }
+  function loadSettings(){
+    const ticket = ++settingsTicket;
+    return db.from("site_settings").select(SETTING_NAMES.join(",")).then(must).then(res => {
+      if(ticket !== settingsTicket || settingsDirty()) return;
+      if(!res.data.length) throw new Error("У базі немає рядка налаштувань.");
+      putSettings(res.data[0]);
+    }).catch(err => {
+      if(ticket !== settingsTicket) return;
+      console.error("Кабінет: контакти не завантажились", err);
+      if(state.settings) return; /* на екрані вже є попередні дані */
+      $("contactsLead").textContent = "";
+      show($("contactsForm"), false);
+      $("contactsFail").replaceChildren(emptyBox("Контакти не завантажились", humanError(err), "Завантажити ще раз", loadSettings));
+      show($("contactsFail"), true);
+    });
+  }
+  function saveSettings(e){
+    e.preventDefault();
+    const typed = typedSettings(), parsed = SETTING_NAMES.map(n => [n, parseSetting(n, typed[n])]), btn = $("contactsSave");
+    parsed.forEach(([n, result]) => settingError(n, result.error || ""));
+    const wrong = parsed.find(([, result]) => result.error);
+    showMsg($("contactsMsg"), "");
+    if(wrong) return settingInput(wrong[0]).focus();
+    /* лише змінені поля: решту міг щойно змінити інший пристрій */
+    const changed = parsed.map(([n, result]) => [n, result.value]).filter(([n, value]) => value !== state.settings[n]);
+    if(!changed.length){ putSettings(state.settings); return toast("Змін немає"); }
+    const ticket = ++settingsTicket, focused = document.activeElement;
+    btn.disabled = true; btn.classList.add("is-busy");
+    [$("contactsFields"), $("ownerFields")].forEach(set => { set.disabled = true; });
+    db.from("site_settings").update(Object.fromEntries(changed)).eq("id", true).select(SETTING_NAMES.join(","))
+      .then(must).then(res => {
+        if(ticket !== settingsTicket) return;
+        if(!res.data.length) throw new Error("permission denied"); /* база мовчки пропускає рядки, на які немає прав */
+        putSettings(res.data[0]);
+        toast("Контакти збережено", {link:"./#cta"});
+      }).catch(err => {
+        if(ticket !== settingsTicket) return;
+        console.error("Кабінет: контакти не збереглися", err);
+        showMsg($("contactsMsg"), "Не збережено. " + humanError(err), true);
+      }).finally(() => {
+        btn.disabled = false; btn.classList.remove("is-busy");
+        [$("contactsFields"), $("ownerFields")].forEach(set => { set.disabled = false; });
+        if(document.activeElement === document.body && !$("tabContacts").hidden) focused.focus({preventScroll:true}); /* вимкнене поле губить фокус */
+      });
+  }
+
   /* ---------- статистика ---------- */
   const DEVICE_NAMES = {mobile:"Телефон", tablet:"Планшет", desktop:"Компʼютер"};
   const dayDate = iso => new Date(iso + "T00:00:00");
@@ -1603,7 +1779,6 @@
   $("authForm").addEventListener("submit", submitAuth);
   $("forgotBtn").addEventListener("click", forgotPassword);
   $("passShow").addEventListener("click", togglePassword);
-  $("modeBtn").addEventListener("click", () => setMode(state.mode === "in" ? "up" : "in"));
   $("signOut").addEventListener("click", signOut);
   $("waitOut").addEventListener("click", signOut);
   $("waitReload").addEventListener("click", () => location.reload());
@@ -1645,7 +1820,9 @@
   editor.addEventListener("cancel", e => { if(e.target === editor){ e.preventDefault(); requestClose(); } });
   editor.addEventListener("mousedown", e => { if(e.target === editor) requestClose(); });
   editor.addEventListener("close", onEditorClosed);
-  window.addEventListener("beforeunload", e => { if(isDirty()) e.preventDefault(); });
+  window.addEventListener("beforeunload", e => { if(isDirty() || settingsDirty()) e.preventDefault(); });
+  $("contactsForm").addEventListener("submit", saveSettings);
+  $("contactsForm").addEventListener("input", e => { if(SETTING_NAMES.includes(e.target.name)) settingError(e.target.name, ""); });
 
   $("periods").addEventListener("click", e => {
     const button = e.target.closest("[data-days]");
