@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Дозволяє скрипти лише з цієї сторінки. Після будь-якої правки скриптів запустити csp.py (коміт про це нагадає). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-oQ67Q8+USnyT3nz6P3um0ha2S1+Y4AE/gbxzHNS9Tis='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src blob: https://res.cloudinary.com; connect-src https://djxiniuxqnhmldcrviab.supabase.co https://res.cloudinary.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-qKFWgngtk2gm8hr//MnZmKX1O924zbyY8SJ/PGccn9o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self' blob:; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BALI ATELIER — приватна колекція нерухомості</title>
 <meta name="description" content="Bali Atelier — приватна колекція нерухомості на Балі. Три особисто перевірені обʼєкти з дохідністю 10–12% річних, перевірка документів PBG, супровід угоди.">
@@ -31,10 +31,10 @@
 <meta name="theme-color" content="#0B1210">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://djxiniuxqnhmldcrviab.supabase.co" crossorigin>
-<link rel="preload" as="image" fetchpriority="high" imagesrcset="https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_640,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 640w, https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_960,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 960w, https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_1440,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 1440w, https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_1920,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 1920w" imagesizes="100vw">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(orientation:landscape)" imagesrcset="hero-960.webp 960w, hero-1440.webp 1440w, hero-1920.webp 1920w" imagesizes="100vw">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(orientation:portrait)" imagesrcset="hero-tel-540.webp 540w, hero-tel-810.webp 810w" imagesizes="100vw">
 <script>
   document.documentElement.classList.add("js");
   /* шрифти підключаємо скриптом, щоб вони не затримували появу сторінки */
@@ -222,14 +222,14 @@
   .m-foot a:hover{color:var(--gold);}
 
   /* ---------- Hero ---------- */
-  /* «рейка» прокрутки: 2.5 екрана на весь ролик (як у drahun) */
+  /* «рейка» прокрутки: 3.2 екрана на весь ролик із п'яти кадрів */
   .hero-track{position:relative;}
   .hero{
     position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
     padding:150px 0 60px;overflow:hidden;background:var(--night);
   }
   @media (min-width:1041px) and (pointer:fine){
-    .hero-track{height:calc(var(--vh,100vh) * 2.5);}
+    .hero-track{height:calc(var(--vh,100vh) * 3.2);}
     .hero-track > .hero{position:sticky;top:0;height:var(--vh,100vh);min-height:0;overflow:hidden;}
     .hero-video{will-change:contents;}
   }
@@ -242,16 +242,15 @@
   .hero-progress{position:absolute;left:0;right:0;bottom:0;z-index:3;height:1px;background:rgba(239,231,218,0.14);}
   .hero-progress i{display:block;height:1px;width:0;background:var(--gold);transition:width .12s linear;}
   .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
-    transform:none;backface-visibility:hidden;
-    filter:saturate(.78) brightness(.92);transition:filter 1.6s ease;}
-  .hero-video.playing{filter:saturate(1) brightness(1);}
+    transform:none;backface-visibility:hidden;}
   .hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(180deg, rgba(11,18,16,0.58) 0%, rgba(11,18,16,0.26) 42%, rgba(11,18,16,0.88) 100%);}
   .hero-inner{text-align:center;max-width:900px;margin:0 auto;position:relative;z-index:2;will-change:transform,opacity;}
-  /* сцена з фазами: спершу лише мітка й заголовок, решта — наприкінці прокрутки */
+  /* сцена з фазами: спершу лише мітка й заголовок, решта — під час прокрутки */
   body.staged .hero-late{opacity:0;will-change:opacity,transform;}
-  .hero .label{color:var(--gold-light);display:block;margin-bottom:26px;}
+  .hero .label{color:#EBDDBB;display:block;margin-bottom:26px;}
   .hero h1{color:var(--cream);}
+  .hero .label,.hero h1,.hero p.lead{text-shadow:0 0 18px rgba(11,18,16,.5);}
   .hero .script{display:block;margin-top:6px;}
   .hero p.lead{color:rgba(252,249,243,0.86);font-size:16px;font-weight:300;max-width:520px;margin:30px auto 40px;line-height:1.8;}
   .hero .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
@@ -265,7 +264,7 @@
   .hero-note span{font-size:11.5px;color:rgba(252,249,243,0.6);font-weight:300;}
   .hero-count{text-align:right;}
   .hero-count b{display:block;font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);font-weight:300;line-height:1;}
-  .hero-count span{font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(252,249,243,0.65);}
+  .hero-count > span{font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(252,249,243,0.65);}
 
   /* ---------- Stats ---------- */
   .stats{background:var(--night);padding:0;}
@@ -596,7 +595,6 @@
      ЗОБРАЖЕННЯ ЯК <img>: вантажаться ліниво й потрібного розміру
   ============================================================ */
   .bg-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:0;}
-  .hero-poster{filter:saturate(.78) brightness(.92);}
   .why-card{background-color:var(--forest);}
   .why-card::before{z-index:1;}
   .why-card-in{z-index:2;}
@@ -809,19 +807,20 @@
 <main id="main" tabindex="-1">
 <div class="hero-track" id="heroTrack">
 <section class="hero" id="hero">
-  <img class="bg-img hero-poster" alt="" decoding="async" fetchpriority="high"
-       src="https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_960,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg"
-       srcset="https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_640,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 640w, https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_960,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 960w, https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_1440,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 1440w, https://res.cloudinary.com/htcvr6as/video/upload/so_0,w_1920,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.jpg 1920w"
-       sizes="100vw">
+  <picture>
+    <source media="(orientation:portrait)" srcset="hero-tel-540.webp 540w, hero-tel-810.webp 810w" sizes="100vw">
+    <img class="bg-img hero-poster" alt="" decoding="async" fetchpriority="high"
+         src="hero-1440.webp" srcset="hero-960.webp 960w, hero-1440.webp 1440w, hero-1920.webp 1920w" sizes="100vw">
+  </picture>
   <video class="hero-video" id="heroVideo" muted playsinline preload="none"
          disablepictureinpicture
-         aria-label="Політ дрона над віллою в джунглях"
-         data-scrub-src="https://res.cloudinary.com/htcvr6as/video/upload/w_1920,q_auto:best,ki_0.25,vc_h264,f_mp4/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.mp4"
-         data-scrub-src-2x="https://res.cloudinary.com/htcvr6as/video/upload/w_2560,q_auto:best,ki_0.25,vc_h264,f_mp4/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.mp4"
-         data-src-sm="https://res.cloudinary.com/htcvr6as/video/upload/w_960,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.mp4"
-         data-src-md="https://res.cloudinary.com/htcvr6as/video/upload/w_1280,q_auto,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.mp4"
-         data-src="https://res.cloudinary.com/htcvr6as/video/upload/w_1920,q_auto:best,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.mp4"
-         data-src-2x="https://res.cloudinary.com/htcvr6as/video/upload/w_2560,q_auto:best,f_auto/v1785781114/Drone_shot_above_jungle_villa_202608032116_ctfmx7.mp4"></video>
+         aria-label="Балі з висоти: рисові тераси на світанку, скелі над океаном, вілли з басейнами"
+         data-scrub-src="hero-1920.mp4"
+         data-scrub-src-2x="hero-2560.mp4"
+         data-src-tall-sm="hero-tel-540.mp4"
+         data-src-tall="hero-tel-810.mp4"
+         data-src-md="hero-1280.mp4"
+         data-src="hero-1920.mp4"></video>
   <div class="hero-scrim"></div>
   <div class="wrap">
     <div class="hero-inner">
@@ -1805,8 +1804,8 @@
       /* мітка й заголовок тримаються весь час, лише повільно підіймаються */
       if(copy) copy.style.transform = "translate3d(0," + (ease(p) * -26).toFixed(1) + "px,0)";
 
-      /* решта тексту збирається в кінці: 58% → 88% */
-      var a = ease(clamp01((p - 0.58) / 0.30));
+      /* решта тексту збирається на середині: 40% → 60% (кадр із віллами) */
+      var a = ease(clamp01((p - 0.40) / 0.20));
       for(var k = 0; k < late.length; k++){
         late[k].style.opacity   = a.toFixed(3);
         late[k].style.transform = "translate3d(0," + ((1 - a) * 26).toFixed(1) + "px,0)";
@@ -1824,12 +1823,12 @@
       if(!startedPlay && y > lastY + 4 && y > 30){
         startedPlay = true;
         vid.preload = "auto";
-        /* файл під фактичну кількість пікселів екрана: телефонам — найлегший */
+        /* телефон вертикально — свій вертикальний ролик, найменшим екранам — найлегший */
         var px = (window.devicePixelRatio || 1) * Math.max(innerWidth, innerHeight);
-        vid.src = (px <= 1400 && vid.getAttribute("data-src-sm")) ||
-                  (px <= 2000 && vid.getAttribute("data-src-md")) ||
-                  (px > 2800 && vid.getAttribute("data-src-2x")) ||
-                  vid.getAttribute("data-src");
+        var pick = innerHeight > innerWidth
+          ? (px <= 1400 ? "data-src-tall-sm" : "data-src-tall")
+          : (innerWidth <= 1040 ? "data-src-md" : "data-src");
+        vid.src = vid.getAttribute(pick);
         vid.classList.add("playing");
         vid.play().catch(function(){});
       }
