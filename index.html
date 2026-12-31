@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Дозволяє скрипти лише з цієї сторінки. Після будь-якої правки скриптів запустити csp.py (коміт про це нагадає). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-qKFWgngtk2gm8hr//MnZmKX1O924zbyY8SJ/PGccn9o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self' blob:; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-0x5Ny3RZUq9G1z0S5SNjSheMJ4YcGc9px3+gAswQDcs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self'; connect-src https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BALI ATELIER — приватна колекція нерухомості</title>
 <meta name="description" content="Bali Atelier — приватна колекція нерухомості на Балі. Три особисто перевірені обʼєкти з дохідністю 10–12% річних, перевірка документів PBG, супровід угоди.">
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://black-eagle666.github.io/bali-atelier/">
 <meta property="og:title" content="Bali Atelier — приватна колекція нерухомості на Балі">
 <meta property="og:description" content="Три особисто перевірені обʼєкти з 1000+ на ринку. Дохідність 10–12% річних, вхід від $100 000.">
-<meta property="og:image" content="https://black-eagle666.github.io/bali-atelier/og-preview.jpg">
+<meta property="og:image" content="https://black-eagle666.github.io/bali-atelier/og-preview.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,7 +54,7 @@
   "description": "Приватна колекція нерухомості на Балі: особисто перевірені обʼєкти, перевірка документів PBG, супровід угоди.",
   "url": "https://black-eagle666.github.io/bali-atelier/",
   "logo": "https://black-eagle666.github.io/bali-atelier/icon-512.png",
-  "image": "https://black-eagle666.github.io/bali-atelier/og-preview.jpg",
+  "image": "https://black-eagle666.github.io/bali-atelier/og-preview.jpg?v=2",
   "areaServed": {"@type": "Place", "name": "Балі, Індонезія"},
   "knowsLanguage": "uk"
 }
@@ -222,40 +222,33 @@
   .m-foot a:hover{color:var(--gold);}
 
   /* ---------- Hero ---------- */
-  /* «рейка» прокрутки: 3.2 екрана на весь ролик із п'яти кадрів */
-  .hero-track{position:relative;}
   .hero{
     position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
-    padding:150px 0 60px;overflow:hidden;background:var(--night);
+    padding:150px 0 132px;overflow:hidden;background:var(--night);
   }
-  @media (min-width:1041px) and (pointer:fine){
-    .hero-track{height:calc(var(--vh,100vh) * 3.2);}
-    .hero-track > .hero{position:sticky;top:0;height:var(--vh,100vh);min-height:0;overflow:hidden;}
-    .hero-video{will-change:contents;}
-  }
-  body.no-scrub .hero-track{height:auto !important;}
-  body.no-scrub .hero-track > .hero{position:relative !important;height:auto !important;min-height:100vh !important;}
-  @media (prefers-reduced-motion:reduce){
-    .hero-track{height:auto !important;}
-    .hero-track > .hero{position:static !important;height:auto !important;min-height:100vh !important;}
-  }
-  .hero-progress{position:absolute;left:0;right:0;bottom:0;z-index:3;height:1px;background:rgba(239,231,218,0.14);}
-  .hero-progress i{display:block;height:1px;width:0;background:var(--gold);transition:width .12s linear;}
   .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
-    transform:none;backface-visibility:hidden;}
+    backface-visibility:hidden;}
+  .hero-video::-webkit-media-controls-start-playback-button{display:none;}
   .hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg, rgba(11,18,16,0.58) 0%, rgba(11,18,16,0.26) 42%, rgba(11,18,16,0.88) 100%);}
-  .hero-inner{text-align:center;max-width:900px;margin:0 auto;position:relative;z-index:2;will-change:transform,opacity;}
-  /* сцена з фазами: спершу лише мітка й заголовок, решта — під час прокрутки */
-  body.staged .hero-late{opacity:0;will-change:opacity,transform;}
+    /* текст стоїть поверх усіх кадрів, тому під ним м'яка тінь: контраст 4.5+ навіть на світлих дахах */
+    background:radial-gradient(44% 42% at 50% 50%, rgba(11,18,16,0.54) 0%, rgba(11,18,16,0.42) 55%, rgba(11,18,16,0) 100%),
+      linear-gradient(180deg, rgba(11,18,16,0.66) 0%, rgba(11,18,16,0.26) 42%, rgba(11,18,16,0.88) 100%);}
+  @media (orientation:portrait){
+    .hero-scrim{background:radial-gradient(95% 36% at 50% 40%, rgba(11,18,16,0.54) 0%, rgba(11,18,16,0.42) 55%, rgba(11,18,16,0) 100%),
+      linear-gradient(180deg, rgba(11,18,16,0.66) 0%, rgba(11,18,16,0.26) 40%, rgba(11,18,16,0.62) 60%, rgba(11,18,16,0.72) 76%, rgba(11,18,16,0.9) 100%);}
+  }
+  @media (max-height:520px) and (orientation:landscape){
+    .hero-scrim{background:linear-gradient(180deg, rgba(11,18,16,0.66) 0%, rgba(11,18,16,0.56) 40%, rgba(11,18,16,0.88) 100%);}
+  }
+  .hero-inner{text-align:center;max-width:900px;margin:0 auto;position:relative;z-index:2;}
   .hero .label{color:#EBDDBB;display:block;margin-bottom:26px;}
   .hero h1{color:var(--cream);}
-  .hero .label,.hero h1,.hero p.lead{text-shadow:0 0 18px rgba(11,18,16,.5);}
+  .hero .label,.hero h1,.hero p.lead,.hero .hero-foot{text-shadow:0 0 18px rgba(11,18,16,.5);}
   .hero .script{display:block;margin-top:6px;}
   .hero p.lead{color:rgba(252,249,243,0.86);font-size:16px;font-weight:300;max-width:520px;margin:30px auto 40px;line-height:1.8;}
   .hero .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
 
-  .hero-foot{position:absolute;left:0;right:0;bottom:44px;z-index:2;will-change:transform,opacity;}
+  .hero-foot{position:absolute;left:0;right:0;bottom:44px;z-index:2;}
   .hero-foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;}
   .hero-note{display:flex;align-items:center;gap:16px;max-width:340px;}
   .hero-note img{width:66px;height:66px;object-fit:cover;flex:none;}
@@ -265,6 +258,15 @@
   .hero-count{text-align:right;}
   .hero-count b{display:block;font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);font-weight:300;line-height:1;}
   .hero-count > span{font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(252,249,243,0.65);}
+  /* рух довший за 5 секунд має вимикатися (WCAG 2.2.2) */
+  .hero-toggle{position:absolute;z-index:3;left:50%;bottom:44px;width:44px;height:44px;margin-left:-22px;padding:0;
+    display:flex;align-items:center;justify-content:center;background:rgba(11,18,16,0.34);color:var(--gold-light);
+    border:1px solid rgba(194,162,107,0.45);cursor:pointer;transition:background-color .35s,color .35s;}
+  .hero-toggle[hidden]{display:none;}
+  .hero-toggle svg{width:14px;height:14px;fill:currentColor;}
+  .hero-toggle .ico-pause,.hero-toggle.is-playing .ico-play{display:none;}
+  .hero-toggle.is-playing .ico-pause{display:block;}
+  @media (hover:hover){ .hero-toggle:hover{background:var(--gold);color:var(--night);} }
 
   /* ---------- Stats ---------- */
   .stats{background:var(--night);padding:0;}
@@ -622,7 +624,6 @@
   /* висота екрана без стрибків від панелі браузера */
   @supports (height:100svh){
     .hero{min-height:100svh;}
-    body.no-scrub .hero-track > .hero{min-height:100svh !important;}
   }
 
   /* ============================================================
@@ -655,6 +656,8 @@
     .hero-note{max-width:none;}
     .hero-note img{width:56px;height:56px;}
     .hero-count b{font-size:28px;}
+    .hero-count{max-width:calc(100% - 64px);}
+    .hero-toggle{left:auto;right:max(22px,env(safe-area-inset-right));bottom:36px;margin-left:0;}
 
     .why,.collection,.process,.about,.faq{padding:84px 0;}
     .roi{padding:64px 0 84px;}
@@ -728,6 +731,7 @@
     .hero p.lead{margin:18px auto 22px;}
     .hero .cta-row{flex-direction:row;align-items:center;max-width:none;}
     .hero-foot{margin-top:28px;}
+    .hero-toggle{left:50%;right:auto;bottom:28px;margin-left:-22px;}
     .hero-foot .wrap{flex-direction:row;align-items:center;}
     .hero-count{text-align:right;}
     .wrap{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right));}
@@ -739,6 +743,21 @@
     .why-card{min-height:300px;}
     .break{height:70vh;}
     .cookie{left:max(10px,env(safe-area-inset-left));right:auto;width:min(380px,60vw);}
+  }
+
+  /* кнопка паузи переходить угору праворуч, коли внизу їй нема місця:
+     під повідомленням про cookie або на найменших телефонах боком */
+  @media (max-width:900px){
+    body:has(.cookie.show) .hero-toggle{top:104px;bottom:auto;left:auto;right:max(22px,env(safe-area-inset-right));margin-left:0;}
+  }
+  @media (max-width:720px){
+    body:has(.cookie.show) .hero-toggle{top:72px;}
+  }
+  @media (max-width:900px) and (max-height:520px) and (orientation:landscape){
+    body:has(.cookie.show) .hero-toggle{top:80px;}
+  }
+  @media (max-width:640px) and (max-height:520px) and (orientation:landscape){
+    .hero-toggle{top:80px;bottom:auto;left:auto;right:max(22px,env(safe-area-inset-right));margin-left:0;}
   }
 </style>
 </head>
@@ -805,35 +824,33 @@
 
 <!-- ======= HERO ======= -->
 <main id="main" tabindex="-1">
-<div class="hero-track" id="heroTrack">
 <section class="hero" id="hero">
   <picture>
     <source media="(orientation:portrait)" srcset="hero-tel-540.webp 540w, hero-tel-810.webp 810w" sizes="100vw">
     <img class="bg-img hero-poster" alt="" decoding="async" fetchpriority="high"
          src="hero-1440.webp" srcset="hero-960.webp 960w, hero-1440.webp 1440w, hero-1920.webp 1920w" sizes="100vw">
   </picture>
-  <video class="hero-video" id="heroVideo" muted playsinline preload="none"
+  <video class="hero-video" id="heroVideo" muted loop playsinline preload="none"
          disablepictureinpicture
          aria-label="Балі з висоти: рисові тераси на світанку, скелі над океаном, вілли з басейнами"
-         data-scrub-src="hero-1920.mp4"
-         data-scrub-src-2x="hero-2560.mp4"
          data-src-tall-sm="hero-tel-540.mp4"
          data-src-tall="hero-tel-810.mp4"
          data-src-md="hero-1280.mp4"
-         data-src="hero-1920.mp4"></video>
+         data-src="hero-1920.mp4"
+         data-src-2x="hero-2560.mp4"></video>
   <div class="hero-scrim"></div>
   <div class="wrap">
     <div class="hero-inner">
       <span class="label">Балі · Приватний відбір нерухомості</span>
-      <h1 class="display">Прокидатися отак.<span class="script hero-late">Щодня.</span></h1>
-      <p class="lead hero-late">Це не листівка з відпустки. Це ранок у власній віллі на Балі, яка тим часом, поки ви живете своїм життям вдома, приносить 10–12% на рік.</p>
-      <div class="cta-row hero-late">
+      <h1 class="display">Прокидатися отак.<span class="script">Щодня.</span></h1>
+      <p class="lead">Це не листівка з відпустки. Це ранок у власній віллі на Балі, яка тим часом, поки ви живете своїм життям вдома, приносить 10–12% на рік.</p>
+      <div class="cta-row">
         <a href="#collection" class="btn">Переглянути добірку</a>
         <a href="#cta" class="btn btn-fill">Забронювати показ</a>
       </div>
     </div>
   </div>
-  <div class="hero-foot hero-late">
+  <div class="hero-foot">
     <div class="wrap">
       <div class="hero-note">
         <img src="https://images.unsplash.com/photo-1721222205991-d74bcb224330?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=132&amp;q=70" srcset="https://images.unsplash.com/photo-1721222205991-d74bcb224330?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=132&amp;q=70 1x, https://images.unsplash.com/photo-1721222205991-d74bcb224330?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=264&amp;q=70 2x"
@@ -849,9 +866,11 @@
       </div>
     </div>
   </div>
-  <div class="hero-progress"><i id="heroProgress"></i></div>
+  <button type="button" class="hero-toggle" id="heroToggle" aria-label="Увімкнути відео" hidden>
+    <svg class="ico-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.2v11.6L12.4 7z"/></svg>
+    <svg class="ico-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 1.4h3v11.2h-3zM8.4 1.4h3v11.2h-3z"/></svg>
+  </button>
 </section>
-</div>
 
 <!-- ======= STATS ======= -->
 <div class="stats">
@@ -1352,9 +1371,6 @@
 (function(){
   "use strict";
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* перемотка відео — лише десктоп із мишею (як у drahun) */
-  var SCRUB  = !reduce && matchMedia("(min-width:1041px) and (pointer:fine)").matches;
-  if(!SCRUB) document.body.classList.add("no-scrub");
   var TOUCH = matchMedia("(pointer:coarse)").matches;
   var conn = navigator.connection || {};
   var SAVE_DATA = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
@@ -1365,9 +1381,6 @@
     if("requestIdleCallback" in window) requestIdleCallback(menuReady, {timeout:4000});
     else setTimeout(menuReady, 2500);
   });
-
-  function clamp01(v){ return Math.max(0, Math.min(1, v)); }
-  function ease(k){ return k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2; }
 
   /* ============================================================
      БАЗА: позиції колекції та статистика відвідувань (Supabase).
@@ -1716,136 +1729,55 @@
   }
 
   /* ============================================================
-     ГЕРОЙ, КЕРОВАНИЙ ПРОКРУТКОЮ
-     Фабрика перемотки з drahun: файл качається цілком у blob,
-     тому перемотка не впирається в мережу; кадр чекаємо через
-     requestVideoFrameCallback, поріг 0.04 с, страховка 250 мс.
+     ВІДЕО ПЕРШОГО ЕКРАНА
+     Грає саме й по колу. Спершу видно перший кадр (hero-poster), а ролик
+     береться після завантаження сторінки, щоб не затримувати її появу.
+     «Менше руху» чи економія трафіку: лишається кадр, увімкнути можна кнопкою.
   ============================================================ */
-  var heroTrack = document.getElementById("heroTrack"),
-      vid   = document.getElementById("heroVideo"),
-      copy  = document.querySelector(".hero-inner"),
-      foot  = document.querySelector(".hero-foot"),
-      bar   = document.getElementById("heroProgress"),
-      heroScrub = function(){}, tick = false;
+  (function(){
+    var hero = document.getElementById("hero"),
+        vid  = document.getElementById("heroVideo"),
+        btn  = document.getElementById("heroToggle");
+    if(!hero || !vid || !btn) return;
+    var wantPlay = !reduce && !SAVE_DATA, onScreen = true;
 
-  function makeScrub(el, onReady){
-    var ready = false, target = 0, cur = 0, locked = false, guard = null, started = false;
-    function unlock(){ clearTimeout(guard); locked = false; }
-    function seek(){
-      if(!ready || !el || !el.duration) return;
-      if(Math.abs(target - cur) < 0.04){ unlock(); return; }
-      locked = true;
-      cur = target;
-      var done = function(){ unlock(); seek(); };
-      if("requestVideoFrameCallback" in el){ el.requestVideoFrameCallback(done); }
-      else { el.addEventListener("seeked", done, {once:true}); }
-      clearTimeout(guard);
-      guard = setTimeout(function(){ locked = false; seek(); }, 250);
-      el.currentTime = cur;
+    /* вертикальний екран бере вертикальний ролик, далі — за кількістю пікселів */
+    function pickSource(){
+      var dpr = window.devicePixelRatio || 1;
+      if(innerHeight > innerWidth) return dpr * innerHeight <= 1400 ? "data-src-tall-sm" : "data-src-tall";
+      if(innerWidth <= 1040) return "data-src-md";
+      return dpr * innerWidth > 2200 ? "data-src-2x" : "data-src";
     }
-    el.loop = false; el.autoplay = false; el.muted = true; el.playsInline = true;
-    el.removeAttribute("loop"); el.removeAttribute("autoplay");
-    el.addEventListener("loadedmetadata", function(){
-      ready = true; el.classList.add("ready","playing"); if(onReady) onReady();
-    });
-    function attach(src){ el.preload = "auto"; el.src = src; el.load(); el.pause(); }
-    return {
-      load: function(){
-        if(started) return;
-        started = true;
-        /* обираємо файл під фактичну щільність пікселів екрана */
-        var dense = (window.devicePixelRatio || 1) * innerWidth > 2200;
-        var src = (dense && el.getAttribute("data-scrub-src-2x")) ||
-                  el.getAttribute("data-scrub-src") ||
-                  (dense && el.getAttribute("data-src-2x")) ||
-                  el.getAttribute("data-src");
-        if(!src) return;
-        if(window.fetch && window.URL && URL.createObjectURL){
-          fetch(src, {mode:"cors", credentials:"omit"})
-            .then(function(r){ if(!r.ok) throw 0; return r.blob(); })
-            .then(function(b){ attach(URL.createObjectURL(b)); })
-            .catch(function(){ attach(src); });
-        } else { attach(src); }
-      },
-      set: function(p){
-        if(!ready || !el.duration) return;
-        target = p * el.duration;
-        if(!locked) seek();
-      }
-    };
-  }
-
-  if(SCRUB && heroTrack && vid){
-    function setVh(){
-      var hgt = window.visualViewport ? visualViewport.height : innerHeight;
-      document.documentElement.style.setProperty("--vh", hgt + "px");
+    function showState(){
+      var playing = !vid.paused;
+      btn.classList.toggle("is-playing", playing);
+      btn.setAttribute("aria-label", playing ? "Зупинити відео" : "Увімкнути відео");
     }
-    setVh();
-    var rt, last = -1;
-    function reflow(){ clearTimeout(rt); rt = setTimeout(function(){ setVh(); last = -1; heroScrub(); }, 150); }
-    addEventListener("resize", reflow);
-    if(window.visualViewport) visualViewport.addEventListener("resize", reflow);
+    function sync(){
+      if(!wantPlay || !onScreen){ vid.pause(); return; }
+      if(!vid.getAttribute("src")) vid.src = vid.getAttribute(pickSource());
+      var started = vid.play();
+      /* браузер може заборонити автозапуск (iPhone в режимі економії заряду): лишається кадр і кнопка */
+      if(started) started.catch(showState);
+    }
 
-    document.body.classList.add("staged");
-    var late = [].slice.call(document.querySelectorAll(".hero-late"));
+    vid.muted = true;
+    vid.addEventListener("play", showState);
+    vid.addEventListener("pause", showState);
+    btn.addEventListener("click", function(){ wantPlay = vid.paused; sync(); });
+    btn.hidden = false;
+    /* у фоновій вкладці браузер може зупинити ролик сам: повернулись — грає далі */
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) sync(); });
+    addEventListener("pageshow", function(e){ if(e.persisted) sync(); });
 
-    var scrubber = makeScrub(vid, function(){ last = -1; heroScrub(); });
-    scrubber.load();
-
-    heroScrub = function(){
-      var trackH = heroTrack.offsetHeight - innerHeight;
-      if(trackH <= 0) return;
-      var p = clamp01(scrollY / trackH);
-      if(Math.abs(p - last) < 0.0001) return;
-      last = p;
-
-      scrubber.set(p);                                  /* відео 0 → 100% */
-
-      /* мітка й заголовок тримаються весь час, лише повільно підіймаються */
-      if(copy) copy.style.transform = "translate3d(0," + (ease(p) * -26).toFixed(1) + "px,0)";
-
-      /* решта тексту збирається на середині: 40% → 60% (кадр із віллами) */
-      var a = ease(clamp01((p - 0.40) / 0.20));
-      for(var k = 0; k < late.length; k++){
-        late[k].style.opacity   = a.toFixed(3);
-        late[k].style.transform = "translate3d(0," + ((1 - a) * 26).toFixed(1) + "px,0)";
-      }
-
-      if(bar) bar.style.width = (p * 100).toFixed(2) + "%";
-    };
-    heroScrub();
-  } else if(vid && !reduce && !SAVE_DATA){
-    /* телефон/планшет: відео просто грає, старт при прокручуванні вниз */
-    vid.loop = true; vid.muted = true; vid.playsInline = true;
-    var startedPlay = false, lastY = scrollY;
-    addEventListener("scroll", function(){
-      var y = scrollY;
-      if(!startedPlay && y > lastY + 4 && y > 30){
-        startedPlay = true;
-        vid.preload = "auto";
-        /* телефон вертикально — свій вертикальний ролик, найменшим екранам — найлегший */
-        var px = (window.devicePixelRatio || 1) * Math.max(innerWidth, innerHeight);
-        var pick = innerHeight > innerWidth
-          ? (px <= 1400 ? "data-src-tall-sm" : "data-src-tall")
-          : (innerWidth <= 1040 ? "data-src-md" : "data-src");
-        vid.src = vid.getAttribute(pick);
-        vid.classList.add("playing");
-        vid.play().catch(function(){});
-      }
-      lastY = y;
-    }, {passive:true});
-    new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) vid.pause();
-        else if(startedPlay) vid.play().catch(function(){});
-      });
-    }, {threshold:.05}).observe(heroTrack);
-  }
-  /* «менше руху» або економія трафіку — лишається статичний перший кадр (hero-poster) */
-
-  addEventListener("scroll", function(){
-    if(!tick){ tick = true; requestAnimationFrame(function(){ heroScrub(); tick = false; }); }
-  }, {passive:true});
+    function start(){
+      new IntersectionObserver(function(entries){
+        onScreen = entries[entries.length - 1].isIntersecting;
+        sync();
+      }, {threshold:.05}).observe(hero);
+    }
+    if(document.readyState === "complete") start(); else addEventListener("load", start);
+  })();
 
 
   /* ---------- Правові вікна й cookie ---------- */
