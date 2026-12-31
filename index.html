@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Дозволяє скрипти лише з цієї сторінки. Після будь-якої правки скриптів запустити csp.py (коміт про це нагадає). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-0x5Ny3RZUq9G1z0S5SNjSheMJ4YcGc9px3+gAswQDcs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self'; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-ImzN+KcuhR5VqIV7NrT4lJQ6wsikAWBeAoa8Y0IGYJg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self'; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BALI ATELIER — приватна колекція нерухомості</title>
 <meta name="description" content="Bali Atelier — приватна колекція нерухомості на Балі. Три особисто перевірені обʼєкти з дохідністю 10–12% річних, перевірка документів PBG, супровід угоди.">
@@ -258,15 +258,6 @@
   .hero-count{text-align:right;}
   .hero-count b{display:block;font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);font-weight:300;line-height:1;}
   .hero-count > span{font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(252,249,243,0.65);}
-  /* рух довший за 5 секунд має вимикатися (WCAG 2.2.2) */
-  .hero-toggle{position:absolute;z-index:3;left:50%;bottom:44px;width:44px;height:44px;margin-left:-22px;padding:0;
-    display:flex;align-items:center;justify-content:center;background:rgba(11,18,16,0.34);color:var(--gold-light);
-    border:1px solid rgba(194,162,107,0.45);cursor:pointer;transition:background-color .35s,color .35s;}
-  .hero-toggle[hidden]{display:none;}
-  .hero-toggle svg{width:14px;height:14px;fill:currentColor;}
-  .hero-toggle .ico-pause,.hero-toggle.is-playing .ico-play{display:none;}
-  .hero-toggle.is-playing .ico-pause{display:block;}
-  @media (hover:hover){ .hero-toggle:hover{background:var(--gold);color:var(--night);} }
 
   /* ---------- Stats ---------- */
   .stats{background:var(--night);padding:0;}
@@ -371,14 +362,6 @@
   .calc dd{font-family:'Playfair Display',serif;font-size:21px;line-height:1.3;color:var(--gold);margin-top:3px;white-space:nowrap;}
 
   /* ---------- Process ---------- */
-  .process{background:var(--cream);padding:120px 0;}
-  .process .head .label{color:var(--forest-2);}
-  .proc-grid{display:grid;grid-template-columns:repeat(4,1fr);}
-  .proc{padding:0 30px;text-align:center;border-right:1px solid rgba(34,49,43,0.13);}
-  .proc:last-child{border-right:none;}
-  .proc-num{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:44px;color:var(--gold);line-height:1;}
-  .proc h3{margin:18px 0 12px;color:var(--forest);}
-  .proc p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.7;}
 
   /* ---------- About ---------- */
   .about{background:var(--forest);padding:120px 0;}
@@ -553,8 +536,6 @@
     .roi-layout{grid-template-columns:1fr;}
     .roi-panel{margin-left:0;margin-top:-50px;padding:56px 34px 50px;}
     .roi-photo{aspect-ratio:16/10;}
-    .proc-grid{grid-template-columns:repeat(2,1fr);row-gap:44px;}
-    .proc:nth-child(2){border-right:none;}
     .about .wrap,.final-grid{grid-template-columns:1fr;gap:44px;}
   }
   @media (max-width:1080px){
@@ -573,8 +554,6 @@
     header .wrap{grid-template-columns:1fr auto 1fr;}
     .why-grid{grid-template-columns:1fr;}
     .why-card{min-height:400px;}
-    .proc-grid{grid-template-columns:1fr;}
-    .proc{border-right:none;padding:0;}
     .final-grid{padding:38px 24px;}
     .hero-foot .wrap{flex-direction:column;align-items:flex-start;gap:20px;}
     .hero-count{text-align:left;}
@@ -656,10 +635,8 @@
     .hero-note{max-width:none;}
     .hero-note img{width:56px;height:56px;}
     .hero-count b{font-size:28px;}
-    .hero-count{max-width:calc(100% - 64px);}
-    .hero-toggle{left:auto;right:max(22px,env(safe-area-inset-right));bottom:36px;margin-left:0;}
 
-    .why,.collection,.process,.about,.faq{padding:84px 0;}
+    .why,.collection,.about,.faq{padding:84px 0;}
     .roi{padding:64px 0 84px;}
     .final .wrap{padding-top:84px;padding-bottom:84px;}
     .head{margin-bottom:44px;}
@@ -677,7 +654,6 @@
     .roi-val{grid-column:2;grid-row:1;width:auto;}
     .roi-track{grid-column:1 / -1;grid-row:2;}
 
-    .proc-grid{row-gap:38px;}
     .about-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:36px;}
     .about-badge b{font-size:30px;}
     .about-badge > span{max-width:none;}
@@ -731,7 +707,6 @@
     .hero p.lead{margin:18px auto 22px;}
     .hero .cta-row{flex-direction:row;align-items:center;max-width:none;}
     .hero-foot{margin-top:28px;}
-    .hero-toggle{left:50%;right:auto;bottom:28px;margin-left:-22px;}
     .hero-foot .wrap{flex-direction:row;align-items:center;}
     .hero-count{text-align:right;}
     .wrap{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right));}
@@ -743,21 +718,6 @@
     .why-card{min-height:300px;}
     .break{height:70vh;}
     .cookie{left:max(10px,env(safe-area-inset-left));right:auto;width:min(380px,60vw);}
-  }
-
-  /* кнопка паузи переходить угору праворуч, коли внизу їй нема місця:
-     під повідомленням про cookie або на найменших телефонах боком */
-  @media (max-width:900px){
-    body:has(.cookie.show) .hero-toggle{top:104px;bottom:auto;left:auto;right:max(22px,env(safe-area-inset-right));margin-left:0;}
-  }
-  @media (max-width:720px){
-    body:has(.cookie.show) .hero-toggle{top:72px;}
-  }
-  @media (max-width:900px) and (max-height:520px) and (orientation:landscape){
-    body:has(.cookie.show) .hero-toggle{top:80px;}
-  }
-  @media (max-width:640px) and (max-height:520px) and (orientation:landscape){
-    .hero-toggle{top:80px;bottom:auto;left:auto;right:max(22px,env(safe-area-inset-right));margin-left:0;}
   }
 </style>
 </head>
@@ -794,10 +754,9 @@
         <nav class="m-nav">
           <a class="m-link" href="#why"><span class="m-num">01</span><span class="m-text">Чому Балі</span></a>
           <a class="m-link" href="#collection"><span class="m-num">02</span><span class="m-text">Колекція</span></a>
-          <a class="m-link" href="#process"><span class="m-num">03</span><span class="m-text">Як це працює</span></a>
-          <a class="m-link" href="#about"><span class="m-num">04</span><span class="m-text">Про агента</span></a>
-          <a class="m-link" href="#faq"><span class="m-num">05</span><span class="m-text">Питання</span></a>
-          <a class="m-link" href="#cta"><span class="m-num">06</span><span class="m-text">Приватний показ</span></a>
+          <a class="m-link" href="#about"><span class="m-num">03</span><span class="m-text">Про агента</span></a>
+          <a class="m-link" href="#faq"><span class="m-num">04</span><span class="m-text">Питання</span></a>
+          <a class="m-link" href="#cta"><span class="m-num">05</span><span class="m-text">Приватний показ</span></a>
         </nav>
 
         <div class="m-side">
@@ -866,10 +825,6 @@
       </div>
     </div>
   </div>
-  <button type="button" class="hero-toggle" id="heroToggle" aria-label="Увімкнути відео" hidden>
-    <svg class="ico-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.2v11.6L12.4 7z"/></svg>
-    <svg class="ico-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 1.4h3v11.2h-3zM8.4 1.4h3v11.2h-3z"/></svg>
-  </button>
 </section>
 
 <!-- ======= STATS ======= -->
@@ -1090,24 +1045,6 @@
   </div>
 </section>
 
-<!-- ======= PROCESS ======= -->
-<section class="process" id="process" data-track="Як це працює">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="rule"></div>
-      <span class="label">Як це працює</span>
-      <h2 class="display">Чотири кроки від дзвінка</h2>
-      <span class="script">до першої виплати</span>
-    </div>
-    <div class="proc-grid">
-      <div class="proc reveal"><div class="proc-num">01</div><h3 class="display">Підбір</h3><p>Уточнюємо бюджет і мету — оренда, переїзд чи капіталізація.</p></div>
-      <div class="proc reveal"><div class="proc-num">02</div><h3 class="display">Приватний показ</h3><p>Особистий тур по об'єктах поточної добірки, онлайн чи офлайн.</p></div>
-      <div class="proc reveal"><div class="proc-num">03</div><h3 class="display">Угода</h3><p>Due diligence, перевірка PBG, нотаріус, реєстрація — під моїм контролем.</p></div>
-      <div class="proc reveal"><div class="proc-num">04</div><h3 class="display">Дохід</h3><p>Передача в управління й перша орендна виплата протягом місяця.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ======= ABOUT ======= -->
 <section class="about" id="about" data-track="Про агента">
   <div class="wrap">
@@ -1214,7 +1151,6 @@
     <nav class="foot-nav" aria-label="Розділи сайту">
       <a href="#why">Чому Балі</a>
       <a href="#collection">Колекція</a>
-      <a href="#process">Як це працює</a>
       <a href="#about">Про агента</a>
       <a href="#faq">Питання</a>
     </nav>
@@ -1503,7 +1439,7 @@
   }
 
   /* ---------- каскад для карток ---------- */
-  document.querySelectorAll(".why-grid, .prop-grid, .proc-grid, .tex-grid").forEach(function(grid){
+  document.querySelectorAll(".why-grid, .prop-grid, .tex-grid").forEach(function(grid){
     [].slice.call(grid.children).forEach(function(card, i){
       card.style.transitionDelay = (i % 4) * 110 + "ms";
     });
@@ -1732,14 +1668,13 @@
      ВІДЕО ПЕРШОГО ЕКРАНА
      Грає саме й по колу. Спершу видно перший кадр (hero-poster), а ролик
      береться після завантаження сторінки, щоб не затримувати її появу.
-     «Менше руху» чи економія трафіку: лишається кадр, увімкнути можна кнопкою.
+     «Менше руху» чи економія трафіку: лишається нерухомий кадр.
   ============================================================ */
   (function(){
     var hero = document.getElementById("hero"),
-        vid  = document.getElementById("heroVideo"),
-        btn  = document.getElementById("heroToggle");
-    if(!hero || !vid || !btn) return;
-    var wantPlay = !reduce && !SAVE_DATA, onScreen = true;
+        vid  = document.getElementById("heroVideo");
+    if(!hero || !vid || reduce || SAVE_DATA) return;
+    var onScreen = true;
 
     /* вертикальний екран бере вертикальний ролик, далі — за кількістю пікселів */
     function pickSource(){
@@ -1748,34 +1683,27 @@
       if(innerWidth <= 1040) return "data-src-md";
       return dpr * innerWidth > 2200 ? "data-src-2x" : "data-src";
     }
-    function showState(){
-      var playing = !vid.paused;
-      btn.classList.toggle("is-playing", playing);
-      btn.setAttribute("aria-label", playing ? "Зупинити відео" : "Увімкнути відео");
+    /* iPhone в режимі економії заряду забороняє автозапуск: пробуємо ще раз після дотику */
+    function retryOnTouch(err){
+      if(err.name === "NotAllowedError") addEventListener("touchend", sync, {once:true, passive:true});
     }
     function sync(){
-      if(!wantPlay || !onScreen){ vid.pause(); return; }
+      if(!onScreen){ vid.pause(); return; }
       if(!vid.getAttribute("src")) vid.src = vid.getAttribute(pickSource());
       var started = vid.play();
-      /* браузер може заборонити автозапуск (iPhone в режимі економії заряду): лишається кадр і кнопка */
-      if(started) started.catch(showState);
+      if(started) started.catch(retryOnTouch);
     }
-
-    vid.muted = true;
-    vid.addEventListener("play", showState);
-    vid.addEventListener("pause", showState);
-    btn.addEventListener("click", function(){ wantPlay = vid.paused; sync(); });
-    btn.hidden = false;
-    /* у фоновій вкладці браузер може зупинити ролик сам: повернулись — грає далі */
-    document.addEventListener("visibilitychange", function(){ if(!document.hidden) sync(); });
-    addEventListener("pageshow", function(e){ if(e.persisted) sync(); });
-
     function start(){
       new IntersectionObserver(function(entries){
         onScreen = entries[entries.length - 1].isIntersecting;
         sync();
       }, {threshold:.05}).observe(hero);
+      /* у фоновій вкладці браузер може зупинити ролик сам: повернулись — грає далі */
+      document.addEventListener("visibilitychange", function(){ if(!document.hidden) sync(); });
+      addEventListener("pageshow", function(e){ if(e.persisted) sync(); });
     }
+
+    vid.muted = true;
     if(document.readyState === "complete") start(); else addEventListener("load", start);
   })();
 
