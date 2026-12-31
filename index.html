@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Дозволяє скрипти лише з цієї сторінки. Після будь-якої правки скриптів запустити csp.py (коміт про це нагадає). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-SoQjWj1/EvrvAS4vbswJXXnNKyC4slOd3nLoBASyFRU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src blob: https://res.cloudinary.com; connect-src https://djxiniuxqnhmldcrviab.supabase.co https://res.cloudinary.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-oQ67Q8+USnyT3nz6P3um0ha2S1+Y4AE/gbxzHNS9Tis='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src blob: https://res.cloudinary.com; connect-src https://djxiniuxqnhmldcrviab.supabase.co https://res.cloudinary.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BALI ATELIER — приватна колекція нерухомості</title>
 <meta name="description" content="Bali Atelier — приватна колекція нерухомості на Балі. Три особисто перевірені обʼєкти з дохідністю 10–12% річних, перевірка документів PBG, супровід угоди.">
@@ -395,21 +395,8 @@
   .about-text p{color:rgba(239,231,218,0.68);font-size:14.5px;font-weight:300;line-height:1.85;margin-top:26px;max-width:540px;}
   .about-badges{display:flex;gap:52px;margin-top:44px;flex-wrap:wrap;}
   .about-badge b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:36px;color:var(--gold);line-height:1;}
-  .about-badge span{display:block;margin-top:8px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+  .about-badge > span{display:block;margin-top:8px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
     color:rgba(239,231,218,0.5);max-width:140px;line-height:1.7;}
-
-  /* ---------- Testimonials ---------- */
-  .testi{padding:120px 0;background:var(--cream-2);position:relative;overflow:hidden;}
-  .testi > .bg-img{opacity:0.13;}
-  .testi .wrap{position:relative;z-index:1;}
-  .testi .head .label{color:var(--forest-2);}
-  .testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
-  .testi-card{background:var(--paper);padding:48px 44px;position:relative;border:1px solid rgba(34,49,43,0.08);}
-  .testi-card .quote{font-family:'Playfair Display',serif;font-size:66px;line-height:1;color:var(--gold);opacity:.55;}
-  .testi-card p{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:19px;
-    line-height:1.65;color:var(--ink);margin:10px 0 28px;}
-  .testi-who b{display:block;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);}
-  .testi-who span{font-size:11.5px;font-weight:300;color:var(--muted);letter-spacing:0.04em;}
 
   /* ---------- Питання ---------- */
   .faq{background:var(--cream);padding:120px 0;}
@@ -567,7 +554,7 @@
     .roi-photo{aspect-ratio:16/10;}
     .proc-grid{grid-template-columns:repeat(2,1fr);row-gap:44px;}
     .proc:nth-child(2){border-right:none;}
-    .about .wrap,.final-grid,.testi-grid{grid-template-columns:1fr;gap:44px;}
+    .about .wrap,.final-grid{grid-template-columns:1fr;gap:44px;}
   }
   @media (max-width:1080px){
     .menu-cols{grid-template-columns:1fr;gap:44px;}
@@ -592,7 +579,6 @@
     .hero-count{text-align:left;}
     .break{background-attachment:scroll;height:44vh;}
     .stat{border-right:none;border-bottom:1px solid rgba(194,162,107,0.18);padding:32px 20px;}
-    .testi-card{padding:34px 26px;}
     .roi-label{width:118px;}
     .foot-nav{gap:20px;}
   }
@@ -672,7 +658,7 @@
     .hero-note img{width:56px;height:56px;}
     .hero-count b{font-size:28px;}
 
-    .why,.collection,.process,.about,.testi,.faq{padding:84px 0;}
+    .why,.collection,.process,.about,.faq{padding:84px 0;}
     .roi{padding:64px 0 84px;}
     .final .wrap{padding-top:84px;padding-bottom:84px;}
     .head{margin-bottom:44px;}
@@ -693,15 +679,13 @@
     .proc-grid{row-gap:38px;}
     .about-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:36px;}
     .about-badge b{font-size:30px;}
-    .about-badge span{max-width:none;}
+    .about-badge > span{max-width:none;}
     .about-cap{left:26px;bottom:22px;font-size:11px;letter-spacing:0.26em;}
 
-    .testi-card p{font-size:17px;}
     .calc dl{grid-template-columns:minmax(0,1fr);gap:10px;}
     .calc dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;}
     .faq summary{font-size:18px;padding:20px 2px;gap:18px;}
     .faq details p{padding:0 8px 22px 2px;}
-    .testi-card .quote{font-size:54px;}
 
     /* поле з текстом від 16px — iPhone не наближає сторінку при введенні */
     .final-form input,.pop-form input{font-size:16px;}
@@ -735,7 +719,6 @@
     .prop-body{padding:22px 18px 26px;}
     .roi-panel{padding:36px 20px 34px;}
     .final-grid{padding:32px 18px;}
-    .testi-card{padding:30px 20px;}
     .pop-box{padding:40px 18px 24px;}
     .m-text{font-size:24px;}
   }
@@ -1130,34 +1113,6 @@
   </div>
 </section>
 
-<!-- ======= TESTIMONIALS ======= -->
-<section class="testi" data-track="Відгуки">
-  <img class="bg-img" alt="" loading="lazy" decoding="async"
-             src="https://images.unsplash.com/photo-1720161263981-84281892ee4b?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=50"
-             srcset="https://images.unsplash.com/photo-1720161263981-84281892ee4b?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=50 640w, https://images.unsplash.com/photo-1720161263981-84281892ee4b?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=50 1200w, https://images.unsplash.com/photo-1720161263981-84281892ee4b?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=50 1600w"
-             sizes="100vw">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="rule"></div>
-      <span class="label">Відгуки клієнтів</span>
-      <h2 class="display">Клієнти, які купували не через каталог,</h2>
-      <span class="script">а через приватний показ.</span>
-    </div>
-    <div class="testi-grid">
-      <div class="testi-card reveal">
-        <div class="quote">“</div>
-        <p>«Мене підкупило, що об'єктів було лише три — не довелось гортати сотні варіантів. Кожен був справді перевірений, включно з дозволами на будівництво».</p>
-        <div class="testi-who"><b>Олена К.</b><span>інвестор, Чангу</span></div>
-      </div>
-      <div class="testi-card reveal">
-        <div class="quote">“</div>
-        <p>«Перша орендна виплата прийшла вже на другий місяць після угоди. Все юридичне супроводили без мого втручання — навіть перевірку PBG зробили за мене».</p>
-        <div class="testi-who"><b>Дмитро П.</b><span>інвестор, Умалас</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ======= ПИТАННЯ ======= -->
 <section class="faq" id="faq" data-track="Питання">
   <div class="wrap">
@@ -1536,7 +1491,7 @@
   }
 
   /* ---------- каскад для карток ---------- */
-  document.querySelectorAll(".why-grid, .prop-grid, .proc-grid, .testi-grid, .tex-grid").forEach(function(grid){
+  document.querySelectorAll(".why-grid, .prop-grid, .proc-grid, .tex-grid").forEach(function(grid){
     [].slice.call(grid.children).forEach(function(card, i){
       card.style.transitionDelay = (i % 4) * 110 + "ms";
     });
