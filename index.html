@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Дозволяє скрипти лише з цієї сторінки. Після будь-якої правки скриптів запустити csp.py (коміт про це нагадає). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-Ot1+tgS3096K+wxjtZx0/Pxjx+bFMXvMUJYkB+mT7eI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self'; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-dfWcrLJR07/1wVzhGBg0/oGPP8GFUXx9BNejsmiizx0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self'; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BALI ATELIER — приватна колекція нерухомості</title>
 <meta name="description" content="Bali Atelier — приватна колекція нерухомості на Балі. Три особисто перевірені обʼєкти з дохідністю 10–12% річних, перевірка документів PBG, супровід угоди.">
@@ -266,6 +266,8 @@
   .stat:last-child{border-right:none;}
   .stat b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);
     color:var(--cream);letter-spacing:0.04em;margin-bottom:10px;}
+  /* число ховається, доки до нього не догортали, щоб не стрибало з готового на нуль */
+  @media (prefers-reduced-motion:no-preference){ .js .stat b:not(.counted){opacity:0;} }
   .counting{text-align:left;}
   .counting [data-count]{white-space:nowrap;}
   .counting i{display:inline-block;font-style:inherit;text-align:center;}
@@ -834,9 +836,9 @@
 <!-- ======= STATS ======= -->
 <div class="stats">
   <div class="wrap">
-    <div class="stat reveal"><b><span data-count="10">10</span>–<span data-count="12">12</span>% річних</b><span>Середня дохідність об'єктів добірки</span></div>
-    <div class="stat reveal"><b>Топ-3 із <span data-count="1000">1000</span>+</b><span>Особисто перевірених варіантів ринку</span></div>
-    <div class="stat reveal"><b>Від $<span data-count="100000" data-step="1000">100 000</span></b><span>Вхідний поріг інвестиції</span></div>
+    <div class="stat"><b><span data-count="10">10</span>–<span data-count="12">12</span>% річних</b><span>Середня дохідність об'єктів добірки</span></div>
+    <div class="stat"><b>Топ-3 із <span data-count="1000">1000</span>+</b><span>Особисто перевірених варіантів ринку</span></div>
+    <div class="stat"><b>Від $<span data-count="100000" data-step="1000">100 000</span></b><span>Вхідний поріг інвестиції</span></div>
   </div>
 </div>
 
@@ -1443,7 +1445,7 @@
   }
 
   /* ---------- каскад для карток ---------- */
-  document.querySelectorAll(".stats .wrap, .why-grid, .prop-grid, .tex-grid").forEach(function(grid){
+  document.querySelectorAll(".why-grid, .prop-grid, .tex-grid").forEach(function(grid){
     [].slice.call(grid.children).forEach(function(card, i){
       card.style.transitionDelay = (i % 4) * 110 + "ms";
     });
@@ -1699,12 +1701,13 @@
       }
 
       if(fonts) fonts.addEventListener("loadingdone", remeasure);
+      host.classList.add("counted");
       remeasure();
       requestAnimationFrame(frame);
     }
 
     if(reduce || !("IntersectionObserver" in window)){
-      figs.forEach(finish);
+      figs.forEach(function(fig){ finish(fig); fig.parentNode.classList.add("counted"); });
       return;
     }
     var io = new IntersectionObserver(function(entries){
