@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Дозволяє лише скрипт цієї сторінки й одну бібліотеку. Після правки скрипта запустити csp.py (коміт про це нагадає). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tHksH7RoJJ2QUPa3MDIRZ+N5S2Fp353TzxjWQ/fVmoE=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; connect-src https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DaWummrje/lIL0EwclwjIYZULGXcWAwsHtPOUxEPbe4=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; connect-src https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Кабінет — Bali Atelier</title>
 <meta name="robots" content="noindex,nofollow">
@@ -171,7 +171,7 @@
   .editor-look{background:#F3ECDF;padding:26px 32px 32px;overflow-y:auto;overscroll-behavior:contain;}
   .editor-look > p{font-size:13.5px;color:var(--ink-2);margin-bottom:14px;}
   .editor-look .prop-photo{height:224px;}
-  .editor-fields{padding:26px 32px 10px;overflow-y:auto;overscroll-behavior:contain;}
+  .editor-fields{position:relative;padding:26px 32px 10px;overflow-y:auto;overscroll-behavior:contain;}
   .editor-foot{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 32px;border-top:1px solid var(--line);background:var(--sheet);}
   .editor-foot .msg{margin:0;flex:1 1 100%;}
   .editor-foot .check{margin-left:auto;padding:12px 0;}
@@ -198,6 +198,19 @@
   .chip button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;background:none;border:none;cursor:pointer;color:var(--ink-2);}
   .chip button .icon{width:14px;height:14px;}
   .chips input{flex:1 1 140px;min-width:0;height:34px;padding:0 8px;border:none;background:none;outline:none;font-size:16px;}
+  .page-fields{margin-top:34px;padding-top:28px;border-top:1px solid var(--line);}
+  .page-fields h3{font-size:23px;}
+  .page-fields > p{font-size:14px;color:var(--ink-2);margin:6px 0 22px;}
+  textarea.is-tall{min-height:170px;}
+  fieldset{border:none;min-width:0;}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px;list-style:none;}
+  .gallery li{min-width:0;background:var(--sheet);border:1px solid var(--line);}
+  .gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#EDE5D6;}
+  .gallery .bar{justify-content:space-between;padding:0;border:none;}
+  .gallery-add{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;
+    border:1px dashed var(--field) !important;font-size:14px;font-weight:600;color:var(--forest);}
+  .gallery-add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
+  .gallery-add:focus-within,.gallery-add.is-over{outline:3px solid var(--gold);outline-offset:-3px;}
   .pass{position:relative;}
   .pass .input{padding-right:54px;}
   .pass .icon-btn{position:absolute;right:2px;top:2px;}
@@ -588,7 +601,7 @@
             <h2 class="display">Позиції</h2>
             <p id="topPropsNone" class="none" hidden>Поки ніхто не догорнув до позицій.</p>
             <table id="topPropsTable">
-              <thead><tr><th scope="col"><span class="sr">Позиція</span></th><th scope="col">Побачили</th><th scope="col">Натиснули</th></tr></thead>
+              <thead><tr><th scope="col"><span class="sr">Позиція</span></th><th scope="col">Побачили</th><th scope="col">Відкрили</th></tr></thead>
               <tbody id="topProps"></tbody>
             </table>
           </section>
@@ -674,6 +687,22 @@
         <label class="field-name" for="fDesc">Опис <small id="descCount"></small></label>
         <textarea class="input" id="fDesc" name="description" maxlength="400" placeholder="Приватний басейн, 3 спальні, 5 хв до узбережжя."></textarea>
       </div>
+
+      <section class="page-fields" aria-labelledby="pageFieldsTitle">
+        <h3 class="display" id="pageFieldsTitle">Сторінка дому</h3>
+        <p>Це побачать, коли відкриють дім. Порожні поля на сайті не показуються.</p>
+        <div class="field">
+          <label class="field-name" for="fDetails">Докладний опис <small id="detailsCount"></small></label>
+          <textarea class="input is-tall" id="fDetails" name="details" maxlength="4000" placeholder="Планування, що входить у ціну, що поруч, як дістатися" aria-describedby="detailsHint"></textarea>
+          <small class="hint" id="detailsHint">Порожній рядок починає новий абзац.</small>
+        </div>
+        <fieldset class="pair" id="factFields"><legend class="sr">Параметри дому</legend></fieldset>
+        <div class="field">
+          <div class="field-name"><span id="galleryName">Фото для сторінки</span> <small id="galleryCount"></small></div>
+          <ul class="gallery" id="gallery" aria-labelledby="galleryName"></ul>
+          <small class="hint is-error" id="galleryError" role="alert" hidden></small>
+        </div>
+      </section>
     </div>
 
     <div class="editor-foot">
@@ -704,9 +733,16 @@
   const BUCKET = "photos";
   const GATE_PHOTO = "hero-1920.webp"; /* перший кадр відео з сайту */
   const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
-  const PHOTO_MAX_WIDTH = 1400, PHOTO_QUALITY = 0.82, THUMB_WIDTH = 200;
+  const PHOTO_MAX_WIDTH = 1800, GALLERY_MAX_SIDE = 1800, PHOTO_QUALITY = 0.82, THUMB_WIDTH = 200;
   const BAD_PHOTO = "Не вдалося прочитати фото. Спробуйте інше, у форматі JPG або PNG.";
   const MIN_PASSWORD = 10, MAX_SPECS = 6, MAX_SPEC = 60, MAX_DESC = 400;
+  const MAX_DETAILS = 4000, MAX_FACT = 80, MAX_GALLERY = 12;
+  /* параметри дому: назва, яку побачать на сайті, і приклад у порожньому полі */
+  const FACTS = [
+    ["Спальні", "3"], ["Ванні кімнати", "2"], ["Площа будинку", "140 м²"], ["Площа ділянки", "200 м²"],
+    ["Рік будівництва", "2024"], ["До океану", "5 хв на скутері"], ["Форма власності", "оренда землі (Hak Sewa)"], ["Термін оренди землі", "25 років"],
+    ["Дозвіл PBG", "є"], ["Керуюча компанія", "є, комісія 15%"], ["Меблі й техніка", "входять у ціну"], ["Паркування", "1 авто"]
+  ];
   const TOAST_MS = 3600, TOAST_LINK_MS = 7000, DB_CHECK_MS = 12000;
   const EACH_DAY_LABEL = 7, DENSE_DAYS = 45, MAX_TICKS = 4;
 
@@ -1011,6 +1047,14 @@
     b.addEventListener("click", handler);
     return b;
   }
+  const pageUrl = p => "dim.html?id=" + encodeURIComponent(p.id);
+  function pageLink(p){
+    const a = el("a", "icon-btn");
+    a.href = pageUrl(p); a.target = "_blank"; a.rel = "noopener"; a.title = "Відкрити сторінку дому"; a.dataset.act = "page";
+    a.setAttribute("aria-label", "Відкрити сторінку дому: " + p.title);
+    a.append(icon("open"));
+    return a;
+  }
   function buildItem(p){
     const item = el("li", "item" + (p.published ? "" : " is-off")), card = el("article", "prop"), photo = el("div", "prop-photo");
     item.dataset.id = p.id;
@@ -1049,7 +1093,9 @@
       control("prev", "prev", "Пересунути раніше: " + p.title, () => moveProp(p.id, -1)),
       control("next", "next", "Пересунути далі: " + p.title, () => moveProp(p.id, 1)));
     const tools = el("div", "bar bar-tools");
-    tools.append(edit, control("delete", "trash", "Видалити: " + p.title, () => deleteProp(p)));
+    if(p.published) tools.append(edit, pageLink(p));
+    else tools.append(edit);
+    tools.append(control("delete", "trash", "Видалити: " + p.title, () => deleteProp(p)));
     item.append(card, order, tools);
     if(hasMouse) makeDraggable(item, card);
     return item;
@@ -1183,28 +1229,47 @@
     try{
       must(await db.from("properties").delete().eq("id", p.id));
       cardCache.delete(p.id);
-      await removePhoto(p.photo_url);
+      await Promise.all([p.photo_url, ...(p.gallery || [])].map(removePhoto));
       toast("Позицію видалено");
     }catch(err){ toastError(err); }
     loadProps();
   }
 
   /* ---------- вікно позиції ---------- */
-  const EMPTY = {title:"", location:"", price:"", roi:"", tag:"", specs:[], description:"", photo_url:"", published:true};
-  const FIELDS = {fTitle:"title", fLocation:"location", fPrice:"price", fRoi:"roi", fTag:"tag", fDesc:"description"};
-  let draft = null; /* {prop, specs, file, fileUrl, uploaded, before, saving} */
+  const EMPTY = {title:"", location:"", price:"", roi:"", tag:"", specs:[], description:"", details:"", facts:[], gallery:[], photo_url:"", published:true};
+  const FIELDS = {fTitle:"title", fLocation:"location", fPrice:"price", fRoi:"roi", fTag:"tag", fDesc:"description", fDetails:"details"};
+  /* gallery: [{url}] для збережених фото, [{url, file, uploaded}] для щойно доданих (url — тимчасова адреса для показу) */
+  let draft = null; /* {prop, specs, gallery, file, fileUrl, uploaded, before, saving} */
+
+  const factInputs = () => [...$("factFields").querySelectorAll("input")];
+  function buildFactFields(){
+    $("factFields").append(...FACTS.map(([name, example]) => {
+      const label = el("label", "field"), input = el("input", "input");
+      input.type = "text"; input.maxLength = MAX_FACT; input.placeholder = example; input.dataset.fact = name;
+      label.append(el("span", "field-name", name), input);
+      return label;
+    }));
+  }
+  /* рядки з іншими назвами (додані не тут) не губимо */
+  function readFacts(){
+    const names = FACTS.map(([name]) => name), other = ((draft.prop && draft.prop.facts) || []).filter(f => !names.includes(f.name));
+    return [...factInputs().map(n => ({name:n.dataset.fact, value:n.value.trim()})).filter(f => f.value), ...other];
+  }
 
   const readForm = () => ({
     ...Object.fromEntries(Object.entries(FIELDS).map(([id, key]) => [key, $(id).value.trim()])),
     specs:draft.specs,
+    facts:readFacts(),
+    gallery:draft.gallery.map(g => g.url),
     published:$("fPublished").checked
   });
   const isDirty = () => !!draft && (!!draft.file || !!$("fSpec").value.trim() || JSON.stringify(readForm()) !== draft.before);
 
   function openEditor(prop){
     const p = prop || EMPTY;
-    draft = {prop, specs:p.specs || [], file:null, fileUrl:"", uploaded:"", before:"", saving:false};
+    draft = {prop, specs:p.specs || [], gallery:(p.gallery || []).map(url => ({url})), file:null, fileUrl:"", uploaded:"", before:"", saving:false};
     Object.entries(FIELDS).forEach(([id, key]) => { $(id).value = p[key] || ""; });
+    factInputs().forEach(n => { n.value = ((p.facts || []).find(f => f.name === n.dataset.fact) || {}).value || ""; });
     $("fPublished").checked = p.published;
     $("fSpec").value = "";
     $("fPhoto").value = "";
@@ -1212,8 +1277,8 @@
     $("editorTitle").textContent = prop ? "Змінити позицію" : "Нова позиція";
     $("formSave").textContent = prop ? "Зберегти зміни" : "Додати позицію";
     showMsg($("formMsg"), "");
-    fieldError("title", ""); fieldError("photo", "");
-    renderChips(); renderLook();
+    fieldError("title", ""); fieldError("photo", ""); fieldError("gallery", "");
+    renderChips(); renderGallery(); renderLook();
     $("editor").showModal();
     $("editor").querySelectorAll(".editor-look,.editor-fields,form").forEach(n => { n.scrollTop = 0; });
     if(hasMouse) $("fTitle").focus();
@@ -1240,6 +1305,7 @@
   }
   function forgetDraft(){
     if(draft && draft.fileUrl) URL.revokeObjectURL(draft.fileUrl);
+    if(draft) draft.gallery.filter(g => g.file).forEach(g => URL.revokeObjectURL(g.url));
     draft = null;
   }
   function fieldError(name, text){
@@ -1262,6 +1328,7 @@
     [["lookTag", p.tag], ["lookRoi", p.roi]].forEach(([id, value]) => { $(id).textContent = value; show($(id), !!value); });
     $("lookBody").replaceWith(Object.assign(cardBody(p, true), {id:"lookBody"}));
     $("descCount").textContent = $("fDesc").value.length + " з " + MAX_DESC;
+    $("detailsCount").textContent = $("fDetails").value.length + " з " + MAX_DETAILS;
   }
 
   /* характеристики: кома розділяє, але «1,5 акра» лишається цілим */
@@ -1297,7 +1364,7 @@
     $("specHint").textContent = full ? "Більше шести не поміститься. Щоб додати іншу, приберіть одну з цих." : "Напишіть і натисніть Enter або поставте кому.";
   }
 
-  /* фото зменшуємо в браузері: до 1400 px завширшки, WebP (або JPEG, якщо WebP не вміє) */
+  /* фото зменшуємо в браузері: до 1800 px, WebP (або JPEG, якщо WebP не вміє) */
   function choosePhoto(file){
     if(!file || !draft) return;
     if(!PHOTO_TYPES.includes(file.type)) return fieldError("photo", "Цей файл не підходить. Оберіть фото JPG, PNG або WebP.");
@@ -1315,6 +1382,74 @@
     fieldError("photo", BAD_PHOTO);
     renderLook();
   }
+  /* ---------- фото для сторінки дому ---------- */
+  function addGallery(files){
+    if(!draft || !files.length) return;
+    const fit = [...files].filter(f => PHOTO_TYPES.includes(f.type)), room = MAX_GALLERY - draft.gallery.length;
+    draft = {...draft, gallery:[...draft.gallery, ...fit.slice(0, room).map(file => ({file, url:URL.createObjectURL(file), uploaded:""}))]};
+    fieldError("gallery", fit.length < files.length ? "Частина файлів не підійшла. Потрібні фото JPG, PNG або WebP."
+      : fit.length > room ? "На сторінку поміщається " + MAX_GALLERY + " фото, зайві не додано." : "");
+    renderGallery();
+  }
+  function removeGallery(item){
+    if(item.file) URL.revokeObjectURL(item.url);
+    if(item.uploaded) removePhoto(item.uploaded);
+    draft = {...draft, gallery:draft.gallery.filter(g => g !== item)};
+    renderGallery();
+  }
+  function moveGallery(item, step){
+    const from = draft.gallery.indexOf(item), rest = draft.gallery.filter(g => g !== item);
+    draft = {...draft, gallery:[...rest.slice(0, from + step), item, ...rest.slice(from + step)]};
+    renderGallery();
+    const moved = $("gallery").children[from + step], same = moved.querySelector('[data-act="' + (step < 0 ? "prev" : "next") + '"]');
+    (same.disabled ? moved.querySelector('[data-act="delete"]') : same).focus();
+  }
+  function galleryItem(item, i){
+    const box = el("li"), img = el("img"), bar = el("div", "bar"), name = "фото " + (i + 1);
+    img.alt = "Фото " + (i + 1); img.src = item.url;
+    img.addEventListener("error", () => {
+      if(!draft || !item.file || !draft.gallery.includes(item)) return;
+      removeGallery(item);
+      fieldError("gallery", BAD_PHOTO);
+    });
+    const prev = control("prev", "prev", "Раніше: " + name, () => moveGallery(item, -1)), next = control("next", "next", "Далі: " + name, () => moveGallery(item, 1));
+    prev.disabled = i === 0;
+    next.disabled = i === draft.gallery.length - 1;
+    bar.append(prev, control("delete", "trash", "Прибрати: " + name, () => { removeGallery(item); $("galleryAdd").focus(); }), next);
+    box.append(img, bar);
+    return box;
+  }
+  function galleryAdd(){
+    const box = el("li", "gallery-add"), input = el("input");
+    input.type = "file"; input.id = "galleryAdd"; input.multiple = true; input.accept = PHOTO_TYPES.join(",");
+    input.setAttribute("aria-label", "Додати фото для сторінки");
+    input.addEventListener("change", () => addGallery(input.files));
+    ["dragover", "dragleave", "drop"].forEach(type => box.addEventListener(type, e => {
+      e.preventDefault();
+      box.classList.toggle("is-over", type === "dragover");
+      if(type === "drop") addGallery(e.dataTransfer.files);
+    }));
+    box.append(icon("photo"), el("span", "", "Додати фото"), input);
+    return box;
+  }
+  function renderGallery(){
+    const add = galleryAdd();
+    add.hidden = draft.gallery.length >= MAX_GALLERY;
+    $("gallery").replaceChildren(...draft.gallery.map(galleryItem), add);
+    $("galleryCount").textContent = draft.gallery.length + " з " + MAX_GALLERY;
+  }
+  /* вивантажуємо по одному; після збою вже вивантажені вдруге не йдуть */
+  async function draftGallery(){
+    const fresh = draft.gallery.filter(g => g.file && !g.uploaded);
+    for(const [i, item] of fresh.entries()){
+      showMsg($("formMsg"), "Завантажую фото " + (i + 1) + " з " + fresh.length);
+      const uploaded = await uploadPhoto(item.file, galleryScale);
+      draft = {...draft, gallery:draft.gallery.map(g => g === item ? {...g, uploaded} : g)};
+    }
+    showMsg($("formMsg"), "");
+    return {gallery:draft.gallery.map(g => g.uploaded || g.url)};
+  }
+
   function loadImage(file){
     return new Promise((resolve, reject) => {
       const img = new Image();
@@ -1324,8 +1459,10 @@
     });
   }
   const canvasBlob = (canvas, type) => new Promise(resolve => canvas.toBlob(resolve, type, PHOTO_QUALITY));
-  async function shrinkPhoto(file){
-    const img = await loadImage(file), scale = Math.min(1, PHOTO_MAX_WIDTH / img.naturalWidth);
+  const coverScale = img => Math.min(1, PHOTO_MAX_WIDTH / img.naturalWidth);
+  const galleryScale = img => Math.min(1, GALLERY_MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+  async function shrinkPhoto(file, scaleOf){
+    const img = await loadImage(file), scale = scaleOf(img);
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(img.naturalWidth * scale);
     canvas.height = Math.round(img.naturalHeight * scale);
@@ -1337,8 +1474,8 @@
     if(!jpeg) throw new Error("Не вдалося підготувати фото. Спробуйте інше.");
     return {blob:jpeg, ext:"jpg"};
   }
-  async function uploadPhoto(file){
-    const photo = await shrinkPhoto(file);
+  async function uploadPhoto(file, scaleOf){
+    const photo = await shrinkPhoto(file, scaleOf);
     const name = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now())) + "." + photo.ext;
     must(await db.storage.from(BUCKET).upload(name, photo.blob, {contentType:photo.blob.type, cacheControl:"31536000"}));
     return db.storage.from(BUCKET).getPublicUrl(name).data.publicUrl;
@@ -1358,15 +1495,23 @@
     $("editor").querySelectorAll(".editor-look,.editor-fields").forEach(n => { n.inert = on; });
     $("formSave").classList.toggle("is-busy", on);
   }
-  /* видимість надсилаємо, лише якщо її тут змінили: позицію могли сховати з іншого пристрою */
-  function changesFor(prop, {published, ...row}){
-    return published === prop.published ? row : {...row, published};
+  /* надсилаємо лише змінене тут: решту могли поправити з іншого пристрою */
+  function changesFor(prop, row){
+    return Object.fromEntries(Object.entries(row).filter(([name, value]) => JSON.stringify(value) !== JSON.stringify(prop[name])));
   }
   async function draftPhoto(){
     if(!draft.file) return {};
-    const uploaded = draft.uploaded || await uploadPhoto(draft.file);
+    const uploaded = draft.uploaded || await uploadPhoto(draft.file, coverScale);
     draft = {...draft, uploaded};
     return {photo_url:uploaded};
+  }
+  /* фото могли додати чи прибрати й з іншого пристрою: накладаємо лише зміни, зроблені тут */
+  async function mergedGallery(prop, ours){
+    const was = prop.gallery || [];
+    if(JSON.stringify(ours) === JSON.stringify(was)) return was;
+    const [fresh] = must(await db.from("properties").select("gallery").eq("id", prop.id)).data, now = (fresh && fresh.gallery) || [];
+    const kept = ours.filter(url => !was.includes(url) || now.includes(url));
+    return [...kept, ...now.filter(url => !was.includes(url) && !kept.includes(url))];
   }
   async function saveForm(e){
     e.preventDefault();
@@ -1377,21 +1522,24 @@
     showMsg($("formMsg"), "");
     setSaving(true);
     try{
-      const photo = await draftPhoto();
+      const photo = {...await draftPhoto(), ...await draftGallery()};
       if(prop){
-        must(await db.from("properties").update({...changesFor(prop, row), ...photo}).eq("id", prop.id));
+        const gallery = await mergedGallery(prop, photo.gallery), changes = changesFor(prop, {...row, ...photo, gallery});
+        if(Object.keys(changes).length) must(await db.from("properties").update(changes).eq("id", prop.id));
       }else{
         const place = state.props.reduce((max, p) => Math.max(max, p.sort_order), 0) + 1;
         must(await db.from("properties").insert({...row, ...photo, sort_order:place}));
       }
       if(file && prop) await removePhoto(prop.photo_url);
+      if(prop) await Promise.all((prop.gallery || []).filter(url => !photo.gallery.includes(url)).map(removePhoto));
       setSaving(false);
       closeEditor();
-      toast(prop ? "Зміни збережено" : (row.published ? "Позицію додано" : "Позицію додано, але сховано із сайту"), {link:row.published});
+      toast(prop ? "Зміни збережено" : (row.published ? "Позицію додано" : "Позицію додано, але сховано із сайту"), {link:row.published && (prop ? pageUrl(prop) : true)});
       loadProps();
     }catch(err){
       console.error("Кабінет: позиція не збереглась", err);
       setSaving(false);
+      renderGallery(); /* частина фото вже вивантажена: кнопки мають діяти на оновлені записи */
       showMsg($("formMsg"), humanError(err), true);
       $("formSave").focus();
     }
@@ -1795,6 +1943,7 @@
   document.addEventListener("visibilitychange", () => { if(!document.hidden && state.requests) loadRequests(); });
 
   const editor = $("editor");
+  buildFactFields();
   $("propForm").addEventListener("submit", saveForm);
   $("propForm").addEventListener("input", e => {
     if(!draft) return;

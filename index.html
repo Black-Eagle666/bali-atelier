@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Дозволяє скрипти лише з цієї сторінки. Після будь-якої правки скриптів запустити csp.py (коміт про це нагадає). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-dfWcrLJR07/1wVzhGBg0/oGPP8GFUXx9BNejsmiizx0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self'; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-W+5wgeDKapAX5LonG2aHpXb3hijQ9iA3ztggleqaiRE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self'; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BALI ATELIER — приватна колекція нерухомості</title>
 <meta name="description" content="Bali Atelier — приватна колекція нерухомості на Балі. Три особисто перевірені обʼєкти з дохідністю 10–12% річних, перевірка документів PBG, супровід угоди.">
@@ -294,7 +294,7 @@
   .collection{background:var(--paper);padding:120px 0 130px;}
   .collection .head .label{color:var(--forest-2);}
   .prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
-  .prop{background:var(--forest);display:flex;flex-direction:column;transition:transform .5s ease;}
+  .prop{position:relative;background:var(--forest);display:flex;flex-direction:column;transition:transform .5s ease;}
   .prop:hover{transform:translateY(-8px);}
   .prop-photo{height:270px;position:relative;background-size:cover;background-position:center;}
   .prop-photo .tag{position:absolute;top:16px;left:16px;background:var(--forest);color:var(--gold-light);
@@ -317,6 +317,7 @@
     display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-size:16px;
     transition:all .4s cubic-bezier(.4,0,.2,1);}
   .prop:hover .prop-arrow{background:var(--gold);border-color:var(--gold);color:var(--night);}
+  .prop-arrow::after{content:"";position:absolute;inset:0;z-index:2;} /* натиснути можна будь-де на картці */
   .collection-note{margin-top:52px;text-align:center;font-size:13px;font-weight:300;color:var(--muted);
     max-width:640px;margin-left:auto;margin-right:auto;font-style:italic;}
 
@@ -921,7 +922,7 @@
     </div>
 
     <div class="prop-grid">
-      <article class="prop reveal">
+      <article class="prop reveal" data-id="dc42e741-09f5-4013-8104-3be6dc31dd5f">
         <div class="prop-photo wipe">
           <img class="bg-img" alt="" loading="lazy" decoding="async"
              src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=70"
@@ -940,11 +941,11 @@
             <span>1 акр</span><span>організований дохід</span>
           </div>
           <p>Приватний басейн, 3 спальні, 5 хв до узбережжя. Готова керуюча компанія.</p>
-          <a href="#cta" class="prop-arrow" aria-label="Дізнатися більше про Віллу Джаті">→</a>
+          <a href="vila-dzhati.html" class="prop-arrow" aria-label="Дізнатися більше про Віллу Джаті">→</a>
         </div>
       </article>
 
-      <article class="prop reveal">
+      <article class="prop reveal" data-id="3e1ae81b-e18b-46a3-ad4c-12d5715d68d7">
         <div class="prop-photo wipe">
           <img class="bg-img" alt="" loading="lazy" decoding="async"
              src="https://images.unsplash.com/photo-1721222204314-46922f2aada0?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=70"
@@ -963,11 +964,11 @@
             <span>частка від 1 юніта</span>
           </div>
           <p>Комплекс із 4 таунхаусів, спільний басейн, керована оренда під ключ.</p>
-          <a href="#cta" class="prop-arrow" aria-label="Дізнатися більше про Резиденцію Умалас">→</a>
+          <a href="rezydentsiia-umalas.html" class="prop-arrow" aria-label="Дізнатися більше про Резиденцію Умалас">→</a>
         </div>
       </article>
 
-      <article class="prop reveal">
+      <article class="prop reveal" data-id="5432a300-d3a7-40ca-b390-cb03173113f7">
         <div class="prop-photo wipe">
           <img class="bg-img" alt="" loading="lazy" decoding="async"
              src="https://images.unsplash.com/photo-1557093793-e196ae071479?ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=70"
@@ -986,7 +987,7 @@
             <span>1 акр</span><span>органічна земля</span>
           </div>
           <p>Еко-вілла серед рисових терас, органічний сад, тиха приватна дорога.</p>
-          <a href="#cta" class="prop-arrow" aria-label="Дізнатися більше про Дім-сад Убуд">→</a>
+          <a href="dim-sad-ubud.html" class="prop-arrow" aria-label="Дізнатися більше про Дім-сад Убуд">→</a>
         </div>
       </article>
     </div>
@@ -1364,7 +1365,9 @@
       }).catch(function(){});
     }catch(err){}
   }
-  track("visit");
+  /* перехід між сторінками сайту лишається тим самим відвідуванням */
+  var FROM_SITE = document.referrer.indexOf(location.origin + location.pathname.replace(/[^\/]*$/, "")) === 0;
+  if(!FROM_SITE) track("visit");
 
   /* розділ вважаємо переглянутим, коли він проходить через середину екрана */
   var propIO = null;
@@ -1478,6 +1481,21 @@
     if(text) node.textContent = text;
     return node;
   }
+  /* Адреси сторінок домів записує storinky.py. Дім, доданий у кабінеті пізніше, відкриває спільна dim.html. */
+  var HOUSE_PAGES = {"dc42e741-09f5-4013-8104-3be6dc31dd5f": "vila-dzhati.html", "3e1ae81b-e18b-46a3-ad4c-12d5715d68d7": "rezydentsiia-umalas.html", "5432a300-d3a7-40ca-b390-cb03173113f7": "dim-sad-ubud.html"};
+  var house = null; /* дім, якому присвячена сторінка; на головній його немає */
+  function housePage(id){
+    return Object.prototype.hasOwnProperty.call(HOUSE_PAGES, id) ? HOUSE_PAGES[id] : "dim.html?id=" + encodeURIComponent(id);
+  }
+  /* фото з Unsplash беремо того розміру, який потрібен екрану; решта фото мають один розмір */
+  function setPhoto(img, url, widths, sizes){
+    if(/^https:\/\/images\.unsplash\.com\//.test(url) && /[?&]w=\d+/.test(url)){
+      img.sizes = sizes;
+      img.srcset = widths.map(function(w){ return url.replace(/([?&]w=)\d+/, "$1" + w) + " " + w + "w"; }).join(", ");
+    }
+    img.src = url;
+  }
+  function money(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); }
   function buildProp(p){
     var card = el("article", "prop reveal");
     card.setAttribute("data-id", p.id);
@@ -1486,11 +1504,7 @@
     if(p.photo_url){
       var img = el("img", "bg-img");
       img.alt = p.title || ""; img.loading = "lazy"; img.decoding = "async";
-      if(/^https:\/\/images\.unsplash\.com\//.test(p.photo_url) && /[?&]w=\d+/.test(p.photo_url)){
-        img.srcset = [480, 800, 1100].map(function(w){ return p.photo_url.replace(/([?&]w=)\d+/, "$1" + w) + " " + w + "w"; }).join(", ");
-        img.sizes = "(max-width:1080px) 100vw, 33vw";
-      }
-      img.src = p.photo_url;
+      setPhoto(img, p.photo_url, [480, 800, 1100], "(max-width:1080px) 100vw, 33vw");
       photo.appendChild(img);
     }
     if(p.tag) photo.appendChild(el("span", "tag", p.tag));
@@ -1509,12 +1523,24 @@
     }
     if(p.description) body.appendChild(el("p", "", p.description));
     var arrow = el("a", "prop-arrow", "→");
-    arrow.href = "#cta";
+    arrow.href = housePage(p.id);
     arrow.setAttribute("aria-label", "Дізнатися більше: " + p.title);
     body.appendChild(arrow);
     card.appendChild(body);
     return card;
   }
+  /* картки з бази стають на місце тих, що вписані в сторінку */
+  function showProps(grid, list){
+    grid.replaceChildren.apply(grid, list.map(function(p, i){
+      var card = buildProp(p), wipe = card.querySelector(".wipe");
+      card.style.transitionDelay = (i % 4) * 110 + "ms";
+      if(typeof io !== "undefined" && io){ io.observe(card); io.observe(wipe); }
+      else { card.classList.add("in"); wipe.classList.add("in"); }
+      if(propIO) propIO.observe(card);
+      return card;
+    }));
+  }
+  /* [лише на головній] */
   (function(){
     var grid = document.querySelector(".prop-grid");
     if(!grid || !window.fetch) return;
@@ -1523,25 +1549,18 @@
       .then(function(r){ if(!r.ok) throw new Error("properties " + r.status); return r.json(); })
       .then(function(list){
         if(!Array.isArray(list)) return;
-        grid.textContent = "";
         if(!list.length){
-          grid.appendChild(el("p", "prop-empty", "Нова добірка готується — залиште заявку, і я надішлю її першою."));
+          grid.replaceChildren(el("p", "prop-empty", "Нова добірка готується — залиште заявку, і я надішлю її першою."));
           return;
         }
-        list.forEach(function(p, i){
-          var card = buildProp(p), wipe = card.querySelector(".wipe");
-          card.style.transitionDelay = (i % 4) * 110 + "ms";
-          grid.appendChild(card);
-          if(typeof io !== "undefined" && io){ io.observe(card); io.observe(wipe); }
-          else { card.classList.add("in"); wipe.classList.add("in"); }
-          if(propIO) propIO.observe(card);
-        });
+        showProps(grid, list);
       })
       .catch(function(err){
         /* база недоступна — лишаються позиції, вписані в сторінку */
         if(window.console) console.warn("Bali Atelier: позиції з бази не завантажились", err);
       });
   })();
+  /* [кінець] */
 
   /* ---------- контакти й реквізити: власник заповнює їх у кабінеті ----------
      Поки поле порожнє, посилання на сайті немає зовсім. */
@@ -1588,11 +1607,11 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* [лише на головній] */
   /* ---------- скільки може приносити вілла ---------- */
   (function(){
     var RATE_MIN = 0.10, RATE_MAX = 0.12, MONTHS = 12;
     var input = document.getElementById("calcSum");
-    function money(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); }
     function range(sum, parts, round){
       return "$" + [RATE_MIN, RATE_MAX].map(function(rate){ return money(Math.round(sum * rate / parts / round) * round); }).join("–");
     }
@@ -1607,6 +1626,7 @@
     input.addEventListener("input", update);
     update();
   })();
+  /* [кінець] */
 
   /* страховка: контент не лишається схованим */
   setTimeout(function(){
@@ -1622,6 +1642,7 @@
     }, 1200);
   });
 
+  /* [лише на головній] */
   /* ---------- цифри набігають ----------
      data-count — кінцеве число, data-step — крок округлення дорогою до нього.
      Цифри шрифту різної ширини, тож на час лічби кожна стоїть у своїй комірці,
@@ -1719,6 +1740,7 @@
     }, {threshold:.45});
     figs.forEach(function(fig){ io.observe(fig.parentNode); });
   })();
+  /* [кінець] */
 
   /* ---------- паралакс зображень ---------- */
   var layers = [].slice.call(document.querySelectorAll("[data-parallax]"));
@@ -1742,6 +1764,7 @@
     move();
   }
 
+  /* [лише на головній] */
   /* ============================================================
      ВІДЕО ПЕРШОГО ЕКРАНА
      Грає саме й по колу. Спершу видно перший кадр (hero-poster), а ролик
@@ -1784,6 +1807,7 @@
     vid.muted = true;
     if(document.readyState === "complete") start(); else addEventListener("load", start);
   })();
+  /* [кінець] */
 
 
   /* ---------- Правові вікна й cookie ---------- */
@@ -1877,7 +1901,7 @@
       return res.json();
     }).finally(function(){ clearTimeout(timer); });
   }
-  function wireRequestForm(form, getProperty, onDone){
+  function wireRequestForm(form, onDone){
     var button = form.querySelector("button[type=submit]"), label = button.textContent,
         error = form.querySelector(".form-error"), busy = false;
     function field(name){ return form.querySelector('[name="' + name + '"]'); }
@@ -1894,7 +1918,7 @@
         return;
       }
       setBusy(true);
-      sendRequest({p_name:name, p_contact:contact, p_email:field("email").value.trim(), p_property:getProperty()}).then(function(answer){
+      sendRequest({p_name:name, p_contact:contact, p_email:field("email").value.trim(), p_property:house ? house.id : ""}).then(function(answer){
         setBusy(false);
         if(answer !== "ok") return showError(REQUEST_ERRORS[answer] || REQUEST_ERRORS.fail);
         onDone();
@@ -1908,7 +1932,7 @@
   }
   (function(){
     var form = document.getElementById("finalForm");
-    wireRequestForm(form, function(){ return ""; }, function(){
+    wireRequestForm(form, function(){
       form.reset();
       form.style.display = "none";
       document.getElementById("finalDone").classList.add("on");
@@ -1917,7 +1941,7 @@
 
   /* ============================================================
      ПОПАП ЗАЯВКИ
-     Відкривається: кнопками заклику, стрілками на картках об'єктів
+     Відкривається: кнопками заклику
      і автоматично один раз — коли прочитано 65% сторінки.
      Щоб вимкнути автопоказ, видаліть блок AUTO нижче.
   ============================================================ */
@@ -1928,15 +1952,13 @@
         form = document.getElementById("popForm"),
         done = document.getElementById("popDone"),
         forLine = document.getElementById("popFor"),
-        opener = null, shown = false, propertyId = "", sentProperty = "", closeTimer = null;
+        opener = null, shown = false, closeTimer = null;
 
-    /* property — {id, title} картки, зі стрілки якої відкрили вікно */
-    function openPop(from, property){
+    function openPop(from){
       clearTimeout(closeTimer);
       opener = from || null;
-      propertyId = property ? property.id : "";
-      forLine.textContent = property ? "Вас цікавить: " + property.title : "";
-      forLine.hidden = !property;
+      forLine.textContent = house ? "Вас цікавить: " + house.title : "";
+      forLine.hidden = !house;
       form.style.display = "";
       done.classList.remove("on");
       pop.classList.add("open");
@@ -1959,7 +1981,7 @@
 
     /* кнопки, які відкривають попап замість переходу до секції */
     var triggers = [].slice.call(document.querySelectorAll(
-      '.head-cta, .hero .cta-row .btn-fill, .m-foot a, .m-link[href="#cta"]'
+      '.head-cta, .hero .cta-row .btn-fill, .m-foot a, .m-link[href="#cta"], [data-ask]'
     ));
     triggers.forEach(function(el){
       el.addEventListener("click", function(e){
@@ -1971,15 +1993,10 @@
       });
     });
 
-    /* стрілки на картках: картки приходять із бази пізніше, тому слухаємо весь документ */
+    /* картки приходять із бази пізніше, тому слухаємо весь документ */
     document.addEventListener("click", function(e){
-      var arrow = e.target.closest ? e.target.closest(".prop-arrow") : null;
-      if(!arrow) return;
-      e.preventDefault();
-      var card = arrow.closest(".prop");
-      var id = card ? card.getAttribute("data-id") : "", title = card ? card.querySelector("h3") : null;
-      if(id) track("property_click", id, true);
-      openPop(arrow, id && title ? {id:id, title:title.textContent} : null);
+      var arrow = e.target.closest ? e.target.closest(".prop-arrow") : null, card = arrow ? arrow.closest("[data-id]") : null;
+      if(card) track("property_click", card.getAttribute("data-id"), true);
     });
 
     pop.querySelectorAll("[data-pop-close]").forEach(function(el){
@@ -1991,9 +2008,7 @@
       if(e.key === "Tab" && pop.classList.contains("open")) cycleFocus(e, box.querySelectorAll("button, input, a"));
     });
 
-    wireRequestForm(form, function(){ sentProperty = propertyId; return propertyId; }, function(){
-      /* поки надсилалось, відкрили іншу віллу: її заявку ще не надіслано, тож «Дякую» зарано */
-      if(sentProperty !== propertyId) return;
+    wireRequestForm(form, function(){
       form.reset();
       form.style.display = "none";
       forLine.hidden = true;
@@ -2001,6 +2016,7 @@
       closeTimer = setTimeout(closePop, 2600);
     });
 
+    /* [лише на головній] */
     /* --- AUTO: один показ після 65% сторінки --- */
     function auto(){
       if(shown || document.getElementById("finalDone").classList.contains("on")) return;
@@ -2012,6 +2028,7 @@
       }
     }
     addEventListener("scroll", auto, {passive:true});
+    /* [кінець] */
   })();
 
 })();
