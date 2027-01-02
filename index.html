@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Дозволяє скрипти лише з цієї сторінки. Після будь-якої правки скриптів запустити csp.py (коміт про це нагадає). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-ImzN+KcuhR5VqIV7NrT4lJQ6wsikAWBeAoa8Y0IGYJg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self'; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ObFYVAZbucNpOOquumy6nMaEthx0NGZXCNmk7ZRoMAY=' 'sha256-Ot1+tgS3096K+wxjtZx0/Pxjx+bFMXvMUJYkB+mT7eI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://res.cloudinary.com https://djxiniuxqnhmldcrviab.supabase.co; media-src 'self'; connect-src 'self' https://djxiniuxqnhmldcrviab.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BALI ATELIER — приватна колекція нерухомості</title>
 <meta name="description" content="Bali Atelier — приватна колекція нерухомості на Балі. Три особисто перевірені обʼєкти з дохідністю 10–12% річних, перевірка документів PBG, супровід угоди.">
@@ -262,11 +262,15 @@
   /* ---------- Stats ---------- */
   .stats{background:var(--night);padding:0;}
   .stats .wrap{display:flex;flex-wrap:wrap;}
-  .stat{flex:1 1 240px;padding:46px 34px;border-right:1px solid rgba(194,162,107,0.18);text-align:center;}
+  .stat{flex:1 1 240px;padding:46px clamp(14px,2.2vw,34px);border-right:1px solid rgba(194,162,107,0.18);text-align:center;}
   .stat:last-child{border-right:none;}
   .stat b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);
     color:var(--cream);letter-spacing:0.04em;margin-bottom:10px;}
-  .stat span{font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(239,231,218,0.5);line-height:1.7;}
+  .counting{text-align:left;}
+  .counting [data-count]{white-space:nowrap;}
+  .counting i{display:inline-block;font-style:inherit;text-align:center;}
+  .counting i[hidden]{display:none;}
+  .stat > span{font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(239,231,218,0.5);line-height:1.7;}
 
   /* ---------- Why ---------- */
   .why{background:var(--cream);padding:120px 0 130px;}
@@ -830,9 +834,9 @@
 <!-- ======= STATS ======= -->
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b>10–12% річних</b><span>Середня дохідність об'єктів добірки</span></div>
-    <div class="stat"><b>Топ-3 із 1000+</b><span>Особисто перевірених варіантів ринку</span></div>
-    <div class="stat"><b>Від $100 000</b><span>Вхідний поріг інвестиції</span></div>
+    <div class="stat reveal"><b><span data-count="10">10</span>–<span data-count="12">12</span>% річних</b><span>Середня дохідність об'єктів добірки</span></div>
+    <div class="stat reveal"><b>Топ-3 із <span data-count="1000">1000</span>+</b><span>Особисто перевірених варіантів ринку</span></div>
+    <div class="stat reveal"><b>Від $<span data-count="100000" data-step="1000">100 000</span></b><span>Вхідний поріг інвестиції</span></div>
   </div>
 </div>
 
@@ -1439,7 +1443,7 @@
   }
 
   /* ---------- каскад для карток ---------- */
-  document.querySelectorAll(".why-grid, .prop-grid, .tex-grid").forEach(function(grid){
+  document.querySelectorAll(".stats .wrap, .why-grid, .prop-grid, .tex-grid").forEach(function(grid){
     [].slice.call(grid.children).forEach(function(card, i){
       card.style.transitionDelay = (i % 4) * 110 + "ms";
     });
@@ -1616,30 +1620,101 @@
     }, 1200);
   });
 
-  /* ---------- цифри набігають ---------- */
+  /* ---------- цифри набігають ----------
+     data-count — кінцеве число, data-step — крок округлення дорогою до нього.
+     Цифри шрифту різної ширини, тож на час лічби кожна стоїть у своїй комірці,
+     а рядок починається там, де стоятиме наприкінці: текст поруч не тремтить. */
   (function(){
+    var COUNT_MS = 1600;
     var figs = [].slice.call(document.querySelectorAll("[data-count]"));
-    if(!figs.length || reduce || !("IntersectionObserver" in window)){
-      figs.forEach(function(f){ f.textContent = f.getAttribute("data-count"); });
+
+    function goal(fig){ return parseInt(fig.getAttribute("data-count"), 10) || 0; }
+    function format(value, to){
+      return to < 10000 ? String(value) : String(value).replace(/\B(?=(\d{3})+$)/g, "\u00a0");
+    }
+    function finish(fig){ fig.textContent = format(goal(fig), goal(fig)); }
+
+    function measureChars(fig){
+      var node = fig.firstChild, range = document.createRange();
+      return node.data.split("").map(function(_, i){
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        return range.getBoundingClientRect().width;
+      });
+    }
+    /* замінює число комірками й повертає функцію, що показує в них частку k від 0 до 1 */
+    function makeCells(fig, widths){
+      var to = goal(fig), step = parseInt(fig.getAttribute("data-step"), 10) || 1;
+      var cells = widths.map(function(width){
+        var cell = document.createElement("i");
+        cell.style.width = width + "px";
+        return cell;
+      });
+      fig.textContent = "";
+      cells.forEach(function(cell){ fig.appendChild(cell); });
+      return function(k){
+        var text = format(Math.round(to * k / step) * step, to), lead = cells.length - text.length;
+        cells.forEach(function(cell, i){
+          cell.hidden = i < lead;
+          cell.textContent = i < lead ? "" : text.charAt(i - lead);
+        });
+      };
+    }
+    function count(host){
+      var own = figs.filter(function(fig){ return fig.parentNode === host; });
+      var fonts = document.fonts, startedAt = performance.now(), draw = [];
+
+      function restore(){
+        own.forEach(finish);
+        host.classList.remove("counting");
+        host.style.paddingLeft = "";
+      }
+      /* міряємо готовий рядок; якщо шрифт довантажився посеред лічби — міряємо ще раз */
+      function prepare(){
+        restore();
+        var line = document.createRange();
+        line.selectNodeContents(host);
+        var indent = line.getBoundingClientRect().left - host.getBoundingClientRect().left;
+        var widths = own.map(measureChars);
+        draw = own.map(function(fig, i){ return makeCells(fig, widths[i]); });
+        host.classList.add("counting");
+        host.style.paddingLeft = Math.max(Math.floor(indent), 0) + "px";
+      }
+      function paint(now){
+        var left = Math.min(Math.max(1 - (now - startedAt) / COUNT_MS, 0), 1);
+        draw.forEach(function(show){ show(1 - Math.pow(left, 3)); });
+      }
+      function frame(now){
+        if(now - startedAt >= COUNT_MS){
+          if(fonts) fonts.removeEventListener("loadingdone", remeasure);
+          restore();
+          return;
+        }
+        paint(now);
+        requestAnimationFrame(frame);
+      }
+      function remeasure(){
+        prepare();
+        paint(performance.now());
+      }
+
+      if(fonts) fonts.addEventListener("loadingdone", remeasure);
+      remeasure();
+      requestAnimationFrame(frame);
+    }
+
+    if(reduce || !("IntersectionObserver" in window)){
+      figs.forEach(finish);
       return;
     }
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if(!e.isIntersecting) return;
         io.unobserve(e.target);
-        var el = e.target, to = parseInt(el.getAttribute("data-count"), 10);
-        if(!to) return;
-        var t0 = null, dur = 1300;
-        var step = function(ts){
-          if(t0 === null) t0 = ts;
-          var k = Math.min((ts - t0) / dur, 1);
-          el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
-          if(k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
+        count(e.target);
       });
     }, {threshold:.45});
-    figs.forEach(function(f){ io.observe(f); });
+    figs.forEach(function(fig){ io.observe(fig.parentNode); });
   })();
 
   /* ---------- паралакс зображень ---------- */
